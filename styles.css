@@ -457,7 +457,13 @@ section {
     background: var(--accent-tint);
 }
 
+#statusline-visits[hidden] {
+    display: none;
+}
+
+#statusline-visits,
 #statusline-scroll {
+    white-space: nowrap;
     padding: 0 var(--space-4);
     color: var(--text-muted);
     border-left: 1px solid var(--border);
@@ -532,6 +538,7 @@ section {
 
     #statusline-mode,
     #statusline-section,
+    #statusline-visits,
     #statusline-scroll {
         padding: 0 var(--space-2);
     }

@@ -2,18 +2,10 @@
 
 # Aryan <em>Mehta</em>
 
-**Software Engineer · Backend & Systems**
-
-`> loading aryan_mehta` · `> init software_engineer` · `> ready_`
-
 A terminal-inspired, magazine-style portfolio built with plain HTML, CSS and JavaScript.<br>
 No frameworks. No build step.
 
 [![Live site](https://img.shields.io/badge/live-view_site-ffb454?style=for-the-badge&labelColor=0b0b0c)](https://mehta-aryan.github.io/portfolio)
-![HTML5](https://img.shields.io/badge/HTML5-0b0b0c?style=for-the-badge&logo=html5&logoColor=ffb454)
-![CSS](https://img.shields.io/badge/CSS-0b0b0c?style=for-the-badge&logo=css&logoColor=ffb454)
-![JavaScript](https://img.shields.io/badge/JavaScript-0b0b0c?style=for-the-badge&logo=javascript&logoColor=ffb454)
-[![MIT License](https://img.shields.io/badge/license-MIT-ffb454?style=for-the-badge&labelColor=0b0b0c)](LICENSE)
 
 <a href="https://mehta-aryan.github.io/portfolio">
   <picture>
@@ -36,6 +28,7 @@ No frameworks. No build step.
 | 🚀 | **Boot sequence** | A short, skippable intro that plays once per session |
 | 🧩 | **Project showcase** | 3 featured projects with architecture diagrams, plus 17 more you can filter |
 | 📈 | **Live ratings** | CodeChef and Codeforces ratings load from APIs, with saved values as backup |
+| 👀 | **Visit counter** | Total visits in the status bar, counted by GoatCounter |
 | 📋 | **Copy email** | One click to copy the contact address |
 | ♿ | **Accessible** | Skip link, keyboard navigation, visible focus states and reduced-motion support |
 
@@ -81,7 +74,8 @@ portfolio/
 └── README.md
 ```
 
-## 🎨 Customise
+<details>
+<summary><b>🎨 Customise</b></summary>
 
 | To change | Edit |
 |---|---|
@@ -96,6 +90,8 @@ portfolio/
 
 > **Adding a project?** Give its `<article>` in `#work` a unique `id`, and the command palette picks it up automatically. For a compact card, set `data-category` too, and add `data-default-visible` to show it before "Show all".
 
+</details>
+
 ## 📄 License
 
 Released under the [MIT License](LICENSE).
@@ -106,6 +102,5 @@ Released under the [MIT License](LICENSE).
 
 Made by [**Aryan Mehta**](https://github.com/mehta-aryan)
 
-[GitHub](https://github.com/mehta-aryan) · [LinkedIn](https://www.linkedin.com/in/aryan-mehta-swe) · [Email](mailto:aryan.mehta.swe@gmail.com)
 
 </div>

@@ -771,6 +771,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     fetchCodechef();
     fetchCodeforces();
+
+    // ── Visit Counter (GoatCounter) ───────────────────────────────────
+    async function showVisitCount() {
+        const tracker = document.querySelector('script[data-goatcounter]');
+        const visitsEl = document.getElementById('statusline-visits');
+        if (!tracker || !visitsEl) return;
+
+        const url = tracker.dataset.goatcounter.replace(/\/count$/, '/counter/TOTAL.json');
+        try {
+            const res = await fetchWithTimeout(url);
+            if (!res.ok) return;
+            const { count } = await res.json();
+            visitsEl.textContent = `${count} visits`;
+            visitsEl.hidden = false;
+        } catch {
+            // Counter stays hidden if blocked or unavailable
+        }
+    }
+
+    showVisitCount();
 });
 // Keep the footer year current
 document.querySelector('#footer p').textContent = `© ${new Date().getFullYear()} Aryan Mehta.`
