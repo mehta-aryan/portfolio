@@ -3,19 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aryan Mehta - Backend & Systems Engineer</title>
-    <meta name="description" content="Aryan Mehta — Backend & Systems Engineer. CS undergrad at JIIT Noida, Technical Lead at RPH. Building database engines, compilers, and distributed systems in C++.">
+    <title>Aryan Mehta - Software Engineer</title>
+    <meta name="description" content="Aryan Mehta — Software Engineer (SWE / SDE). CS undergrad at JIIT Noida, Technical Lead at RPH. Building database engines, version control systems, ML pipelines, and full-stack software.">
+    <link rel="canonical" href="https://mehta-aryan.github.io/portfolio">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Aryan Mehta — Backend & Systems Engineer">
+    <meta property="og:title" content="Aryan Mehta — Software Engineer">
     <meta property="og:description" content="CS undergrad building Redis, SQLite, and Git from scratch in C++. 500+ DSA problems solved. Technical Lead at RPH.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mehta-aryan.github.io/portfolio">
+    <!-- TODO: Add a 1200×630 og-preview.png asset to assets/ -->
+    <meta property="og:image" content="https://mehta-aryan.github.io/portfolio/assets/og-preview.png">
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Aryan Mehta — Backend & Systems Engineer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aryan Mehta — Software Engineer">
     <meta name="twitter:description" content="CS undergrad building Redis, SQLite, and Git from scratch in C++. 500+ DSA problems solved.">
+    <meta name="twitter:image" content="https://mehta-aryan.github.io/portfolio/assets/og-preview.png">
 
     <!-- Theme color -->
     <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
@@ -48,7 +52,7 @@
         "@type": "Person",
         "name": "Aryan Mehta",
         "url": "https://mehta-aryan.github.io/portfolio",
-        "jobTitle": "Backend & Systems Engineer",
+        "jobTitle": "Software Engineer",
         "alumniOf": {
             "@type": "CollegeOrUniversity",
             "name": "Jaypee Institute of Information Technology, Noida"
@@ -66,13 +70,15 @@
 </head>
 <body>
 
+<a href="#hero" class="skip-link">Skip to content</a>
+
 <!-- ══════════════════════════════════════════════════════════════════════
      BOOT OVERLAY — plays once per session, <1.2s
      ══════════════════════════════════════════════════════════════════════ -->
 <div id="boot-overlay" aria-hidden="true">
     <div id="boot-text">
         <span class="boot-line">loading aryan_mehta</span>
-        <span class="boot-line">init systems_engineer</span>
+        <span class="boot-line">init software_engineer</span>
         <span class="boot-line">ready_</span>
     </div>
 </div>
@@ -81,6 +87,7 @@
      SECTION INDEX — left rail (desktop >=1280px, dedicated left gutter)
      ══════════════════════════════════════════════════════════════════════ -->
 <nav id="section-rail" aria-label="Section navigation">
+    <a href="#hero" class="rail-link" data-section="hero"><span class="rail-num">00</span> Home</a>
     <a href="#work" class="rail-link" data-section="work"><span class="rail-num">01</span> Work</a>
     <a href="#experience" class="rail-link" data-section="experience"><span class="rail-num">02</span> Experience</a>
     <a href="#wins" class="rail-link" data-section="wins"><span class="rail-num">03</span> Wins</a>
@@ -133,7 +140,7 @@
     <div id="cmd-palette-inner">
         <div id="cmd-input-wrap">
             <span id="cmd-prompt">:</span>
-            <input id="cmd-input" type="text" placeholder="Jump to section, project, or action..." autocomplete="off" aria-label="Command input">
+            <input id="cmd-input" type="text" placeholder="Jump to section, project, or action..." autocomplete="off" aria-label="Command input" role="combobox" aria-controls="cmd-results" aria-expanded="false" aria-activedescendant="">
             <span class="cmd-esc">ESC</span>
         </div>
         <ul id="cmd-results" role="listbox"></ul>
@@ -152,12 +159,12 @@
                 <span class="mono-label">now</span> CS undergrad at JIIT Noida &middot; Technical Lead at RPH
             </p>
             <h1 class="hero-name reveal">Aryan <em>Mehta</em></h1>
-            <p class="hero-role reveal">Backend &amp; <em>Systems</em> Engineer</p>
+            <p class="hero-role reveal">Software <em>Engineer</em></p>
             <p class="hero-typing reveal" aria-live="polite">
                 <span id="typing-target"></span><span class="cursor-block" aria-hidden="true"></span>
             </p>
             <p class="hero-statement reveal">
-                I build infrastructure software from first principles &mdash; database engines, version control systems, and network protocols &mdash; in C++ on Linux.
+                I build reliable software from first principles &mdash; from C++ storage engines and network protocols to data pipelines and full-stack applications.
             </p>
 
             <div class="hero-bottom reveal">
@@ -167,8 +174,8 @@
                         <span class="stat-label">DSA Problems Solved</span>
                     </div>
                     <div class="stat-tile">
-                        <span class="stat-num">5+ Years</span>
-                        <span class="stat-label">Linux Experience</span>
+                        <span class="stat-num">3 Systems</span>
+                        <span class="stat-label">Built From Scratch in C++</span>
                     </div>
                 </div>
 
@@ -334,7 +341,7 @@
         <div id="project-grid" class="compact-grid">
 
             <!-- ── Algorithms ── -->
-            <article id="proj-textengine" class="compact-card reveal" data-category="algorithms">
+            <article id="proj-textengine" class="compact-card reveal" data-category="algorithms" data-default-visible>
                 <div class="compact-header">
                     <h3>
                         <a href="https://github.com/mehta-aryan/TextEngine" target="_blank" rel="noopener noreferrer">
@@ -348,14 +355,13 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Engineered a Trie-based prefix tree achieving <strong>O(m)</strong> search complexity.</li>
                         <li>Optimized Edit Distance using Rolling Arrays to reduce space to <strong>O(min(m,n))</strong>.</li>
                         <li>Achieved <strong>&lt;50&mu;s</strong> query latency with custom memory management.</li>
                     </ul>
                 </details>
             </article>
 
-            <article id="proj-algobench" class="compact-card reveal" data-category="algorithms">
+            <article id="proj-algobench" class="compact-card reveal" data-category="algorithms" data-default-visible>
                 <div class="compact-header">
                     <h3>
                         <a href="https://github.com/mehta-aryan/algo-benchmark" target="_blank" rel="noopener noreferrer">
@@ -369,7 +375,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Designed a framework to benchmark 7 sorting/searching algorithms.</li>
                         <li>Implemented adaptive input sizing to scale tests based on Big-O complexity.</li>
                         <li>Ensured nanosecond-precision using warm-up cycles to mitigate cache misses.</li>
                     </ul>
@@ -390,7 +395,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Architected a Zero-Dependency chat tool using Ncat in Broker Mode.</li>
                         <li>Enabled low-latency message relay on local networks without external libraries.</li>
                     </ul>
                 </details>
@@ -411,7 +415,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Engineered a high-fidelity endless runner achieving a smooth <strong>60fps</strong> render rate.</li>
                         <li>Integrated <strong>Web Audio API</strong> for dynamic, procedural soundscapes.</li>
                         <li>Built a strictly-typed, modular frontend utilizing modern React 18 architecture.</li>
                     </ul>
@@ -432,7 +435,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Developed a GUI SQL client with a custom editor and query execution shortcuts.</li>
                         <li>Programmed a dynamic rendering engine adapting tables to query results in real-time.</li>
                         <li>Built data extraction features allowing one-click CSV exporting.</li>
                     </ul>
@@ -453,7 +455,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Built a comprehensive student productivity suite with adaptive UI themes.</li>
                         <li>Engineered persistent state management purely via LocalStorage.</li>
                         <li>Eliminated backend latency by managing DOM updates entirely in the browser.</li>
                     </ul>
@@ -474,7 +475,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Architected a backend strictly adhering to <strong>MVC</strong> to decouple logic.</li>
                         <li>Implemented <strong>Singleton</strong> &amp; <strong>Factory</strong> patterns for object management.</li>
                         <li>Built a custom persistence layer using Java Serialization to maintain state.</li>
                     </ul>
@@ -495,7 +495,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Programmed an unbeatable Tic-Tac-Toe using <strong>Minimax-style</strong> AI logic.</li>
                         <li>Built full mechanics for Snake and Pac-Man including collision physics.</li>
                         <li>Engineered dynamic game loops managing FPS limits and grid-based pathfinding.</li>
                     </ul>
@@ -517,14 +516,13 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Built an end-to-end forecasting pipeline comparing a two-layer <strong>LSTM</strong> against a <strong>Random Forest</strong> baseline on Apple's historical prices (2012&ndash;present).</li>
                         <li>Engineered a leakage-free pipeline with a shared 60-day lookback builder, applying <strong>Dropout (0.2)</strong> and <strong>EarlyStopping</strong> to the LSTM within a modular OOP architecture.</li>
                         <li>Generated a <strong>60-day autoregressive future forecast</strong> on business days only using <code>pd.bdate_range</code>.</li>
                     </ul>
                 </details>
             </article>
 
-            <article id="proj-ngo" class="compact-card reveal" data-category="ml">
+            <article id="proj-ngo" class="compact-card reveal" data-category="ml" data-default-visible>
                 <div class="compact-header">
                     <h3>
                         <a href="https://github.com/mehta-aryan/ngo-program-impact-analytics" target="_blank" rel="noopener noreferrer">
@@ -545,7 +543,7 @@
                 </details>
             </article>
 
-            <article id="proj-entity" class="compact-card reveal" data-category="ml">
+            <article id="proj-entity" class="compact-card reveal" data-category="ml" data-default-visible>
                 <div class="compact-header">
                     <h3>
                         <a href="https://github.com/mehta-aryan/business-entity-resolution-pipeline" target="_blank" rel="noopener noreferrer">
@@ -559,7 +557,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Engineered an ML pipeline to deduplicate noisy, unstructured business records across independent sources without shared identifiers.</li>
                         <li>Architected a multi-stage blocking strategy (TF-IDF 3-grams, Soundex) and extracted 30+ cross-field similarity features.</li>
                         <li>Trained a <strong>LightGBM</strong> binary classifier utilizing <code>scale_pos_weight</code> for extreme class imbalance, achieving a <strong>0.91 F0.5 score</strong>.</li>
                     </ul>
@@ -567,7 +564,7 @@
             </article>
 
             <!-- ── AI ── -->
-            <article id="proj-openspec" class="compact-card reveal" data-category="ai">
+            <article id="proj-openspec" class="compact-card reveal" data-category="ai" data-default-visible>
                 <div class="compact-header">
                     <h3>
                         <a href="https://github.com/mehta-aryan/OpenSpec" target="_blank" rel="noopener noreferrer">
@@ -581,14 +578,13 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Developed an open-source CLI tool for <strong>self-healing</strong> WCAG accessibility.</li>
                         <li>Integrated <strong>Llama 3 (8B)</strong> via Groq API for precise, autonomous DOM fixes.</li>
                         <li>Engineered concurrent string replacement pipelines to prevent structural breaking.</li>
                     </ul>
                 </details>
             </article>
 
-            <article id="proj-retrostream" class="compact-card reveal" data-category="ai">
+            <article id="proj-retrostream" class="compact-card reveal" data-category="ai" data-default-visible>
                 <div class="compact-header">
                     <h3>
                         <a href="https://github.com/mehta-aryan/RetroStream2000" target="_blank" rel="noopener noreferrer">
@@ -602,7 +598,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Engineered threaded architecture to execute blocking API calls asynchronously.</li>
                         <li>Implemented advanced <strong>Fuzzy Matching</strong> to map local files to Spotify metadata.</li>
                         <li>Built a responsive Y2K-themed terminal GUI tracking real-time API limits.</li>
                     </ul>
@@ -623,7 +618,6 @@
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Integrated Google Gemini 1.5 API for rapid NLP and code generation tasks.</li>
                         <li>Connected <strong>Firebase Firestore</strong> to securely persist session-based context.</li>
                         <li>Designed a stateful chat interface utilizing the Streamlit framework.</li>
                     </ul>
@@ -631,6 +625,11 @@
             </article>
 
         </div>
+
+        <button id="show-all-projects" type="button" class="toggle-projects-btn reveal" aria-expanded="false" aria-controls="project-grid">
+            <span class="toggle-projects-label">Show all 14 projects</span>
+            <span class="toggle-projects-hint" aria-hidden="true">▾</span>
+        </button>
     </div>
 </section>
 
@@ -647,27 +646,20 @@
         </header>
 
         <div class="timeline">
-            <!-- B.Tech -->
-            <div class="timeline-item reveal">
-                <span class="timeline-date">Aug 2024 &ndash; Present</span>
-                <div class="timeline-track" aria-hidden="true">
-                    <span class="timeline-marker"></span>
-                </div>
-                <div class="timeline-content">
-                    <h3 class="timeline-heading">Bachelor of Technology in Computer Science</h3>
-                    <p class="timeline-org">Jaypee Institute of Information Technology, Noida</p>
-                </div>
-            </div>
-
             <!-- Technical Lead -->
             <div class="timeline-item reveal">
-                <span class="timeline-date">June 2026 &ndash; Present</span>
+                <span class="timeline-date">Jul 2025 &ndash; Present</span>
                 <div class="timeline-track" aria-hidden="true">
                     <span class="timeline-marker"></span>
                 </div>
                 <div class="timeline-content">
                     <h3 class="timeline-heading">Technical Lead, Rapid Programming Hub (RPH)</h3>
-                    <p class="timeline-org">Core Member &rarr; Technical Lead</p>
+                    <p class="timeline-org">Core Member (2nd Year, Jul 2025 &ndash; Jun 2026) &rarr; Technical Lead (3rd Year)</p>
+                    <ul class="bullet-list">
+                        <li>Authored original competitive programming problems, built stress-tested test cases, and reviewed problem sets for club contests aimed at junior cohorts.</li>
+                        <li>Managed end-to-end contest operations&mdash;proctoring sessions, auditing submissions for fairness, and verifying final standings.</li>
+                        <li>Taught data structures, algorithms, and C++ problem-solving fundamentals through workshops and mentoring sessions for juniors.</li>
+                    </ul>
                 </div>
             </div>
 
@@ -682,10 +674,22 @@
                     <p class="timeline-org">InAmigos Foundation &middot; Remote</p>
                     <ul class="bullet-list">
                         <li>Compiled structured datasets on <strong>15+ volunteer opportunities and 10 NGOs</strong>, using AI tools to synthesize social impact trends into strategic growth reports.</li>
-                        <li>Built a synthetic data pipeline (<strong>Python, pandas</strong>) as a self-directed follow-up project, simulating realistic NGO data-quality issues since real organizational data wasn't accessible.</li>
+                        <li>Built a synthetic data pipeline (<strong>Python, pandas</strong>) as a self-directed follow-up project to model realistic NGO data-quality anomalies and validate the pipeline end-to-end.</li>
                         <li>Applied <strong>PCA and K-Means clustering</strong> to segment 28 states into 3 empirically-justified performance tiers.</li>
                         <li>Deployed an interactive <strong>Streamlit dashboard</strong> with live KPI rows and statistical hypothesis testing, backed by a 39-test automated pytest suite.</li>
                     </ul>
+                </div>
+            </div>
+
+            <!-- B.Tech -->
+            <div class="timeline-item reveal">
+                <span class="timeline-date">Aug 2024 &ndash; Present</span>
+                <div class="timeline-track" aria-hidden="true">
+                    <span class="timeline-marker"></span>
+                </div>
+                <div class="timeline-content">
+                    <h3 class="timeline-heading">Bachelor of Technology in Computer Science</h3>
+                    <p class="timeline-org">Jaypee Institute of Information Technology, Noida</p>
                 </div>
             </div>
         </div>
@@ -804,7 +808,6 @@
                     <span class="profile-platform">LeetCode</span>
                     <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </div>
-                <span class="profile-tier">Knight</span>
                 <span class="profile-rating rating-number" data-target="1566">1566</span>
                 <span class="profile-label">Contest Rating</span>
             </a>
@@ -837,7 +840,7 @@
                     <span class="profile-platform">HackerRank</span>
                     <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </div>
-                <span class="profile-tier">C++ (5-Star)</span>
+                <span class="profile-tier">Gold Badges</span>
                 <span class="profile-rating profile-rating--text">5&#9733; / 4&#9733;</span>
                 <span class="profile-label">C++ &middot; Java Badges</span>
             </a>
@@ -875,7 +878,7 @@
             <div class="skill-group">
                 <h3 class="skill-group-title">Systems &amp; Tools</h3>
                 <div class="skill-tags">
-                    <span>Git</span><span>GitHub</span><span>Linux</span><span>Arch Linux</span><span>Ubuntu</span><span>Neovim</span><span>VS Code</span><span>Google Cloud</span><span>MySQL</span><span>Operating Systems</span>
+                    <span>Data Structures &amp; Algorithms</span><span>OOP</span><span>Multithreading</span><span>POSIX Sockets</span><span>SQL</span><span>Linux</span><span>Git</span><span>GitHub</span><span>Neovim</span><span>MySQL</span><span>Google Cloud</span><span>Operating Systems</span>
                 </div>
             </div>
         </div>

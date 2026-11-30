@@ -6,79 +6,110 @@
 /* ── 0. CSS Custom Properties ──────────────────────────────────────── */
 :root {
     /* Dark theme (default) */
-    --bg:               #0b0b0c;
-    --bg-surface:       #121214;
+    --bg: #0b0b0c;
+    --bg-surface: #121214;
     --bg-surface-hover: #17171a;
-    --border:           #26262a;
-    --text:             #ece8df;
-    --text-muted:       #9b9890;
-    --accent:           #ffb454;
-    --accent-hover:     #ffc97a;
-    --accent-tint:      rgba(255, 180, 84, 0.08);
-    --selection-bg:     rgba(255, 180, 84, 0.25);
-    --selection-fg:     #ece8df;
-    --scrollbar-bg:     #121214;
-    --scrollbar-fg:     #3a3a40;
+    --border: #26262a;
+    --text: #ece8df;
+    --text-muted: #9b9890;
+    --accent: #ffb454;
+    --accent-hover: #ffc97a;
+    --accent-tint: rgba(255, 180, 84, 0.08);
+    --selection-bg: rgba(255, 180, 84, 0.25);
+    --selection-fg: #ece8df;
+    --scrollbar-bg: #121214;
+    --scrollbar-fg: #3a3a40;
 
     /* Typography */
-    --font-display:  'Instrument Serif', Georgia, serif;
-    --font-body:     'Instrument Sans', system-ui, sans-serif;
-    --font-mono:     'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-body: 'Instrument Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
 
     /* Fluid type scale (~1.25 ratio) */
-    --text-xs:   clamp(0.7rem,   0.66rem + 0.18vw, 0.78rem);
-    --text-sm:   clamp(0.85rem,  0.8rem  + 0.2vw,  0.9375rem);
-    --text-base: clamp(1rem,     0.96rem + 0.2vw,  1.0625rem);
-    --text-lg:   clamp(1.15rem,  1.05rem + 0.45vw, 1.35rem);
-    --text-xl:   clamp(1.45rem,  1.25rem + 0.8vw,  1.85rem);
-    --text-2xl:  clamp(1.85rem,  1.45rem + 1.4vw,  2.4rem);
-    --text-3xl:  clamp(2.25rem,  1.7rem  + 2.2vw,  3.25rem);
-    --text-hero: clamp(3.15rem,  2.1rem  + 4.2vw,  5.5rem);
+    --text-xs: clamp(0.7rem, 0.66rem + 0.18vw, 0.78rem);
+    --text-sm: clamp(0.85rem, 0.8rem + 0.2vw, 0.9375rem);
+    --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+    --text-lg: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+    --text-xl: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem);
+    --text-2xl: clamp(1.85rem, 1.45rem + 1.4vw, 2.4rem);
+    --text-3xl: clamp(2.25rem, 1.7rem + 2.2vw, 3.25rem);
+    --text-hero: clamp(3.15rem, 2.1rem + 4.2vw, 5.5rem);
 
     /* Spacing (4/8px scale) */
-    --space-1:  4px;
-    --space-2:  8px;
-    --space-3:  12px;
-    --space-4:  16px;
-    --space-5:  24px;
-    --space-6:  32px;
-    --space-7:  48px;
-    --space-8:  64px;
-    --space-9:  80px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 80px;
     --space-10: 112px;
 
     /* Layout */
-    --max-width:   1200px;
+    --max-width: 1200px;
     --rail-gutter: 168px;
     --section-pad: var(--space-10);
-    --status-h:    34px;
+    --status-h: 34px;
 
     /* Motion */
-    --ease:       cubic-bezier(.2, .7, .2, 1);
-    --dur-fast:   200ms;
-    --dur-mid:    320ms;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --dur-fast: 200ms;
+    --dur-mid: 320ms;
     --dur-reveal: 680ms;
 }
 
 /* ── Light theme (all text >= 4.5:1 contrast on both bg & surface) ── */
 [data-theme="light"] {
-    --bg:               #f3efe6;
-    --bg-surface:       #eae5da;
+    --bg: #f3efe6;
+    --bg-surface: #eae5da;
     --bg-surface-hover: #e2dccf;
-    --border:           #d9d3c4;
-    --text:             #1a1915;
-    --text-muted:       #59554b;
-    --accent:           #a63408;
-    --accent-hover:     #8a2b06;
-    --accent-tint:      rgba(166, 52, 8, 0.08);
-    --selection-bg:     rgba(166, 52, 8, 0.2);
-    --selection-fg:     #1a1915;
-    --scrollbar-bg:     #eae5da;
-    --scrollbar-fg:     #c5bfb2;
+    --border: #d9d3c4;
+    --text: #1a1915;
+    --text-muted: #59554b;
+    --accent: #a63408;
+    --accent-hover: #8a2b06;
+    --accent-tint: rgba(166, 52, 8, 0.08);
+    --selection-bg: rgba(166, 52, 8, 0.2);
+    --selection-fg: #1a1915;
+    --scrollbar-bg: #eae5da;
+    --scrollbar-fg: #c5bfb2;
 }
 
 /* ── 1. Reset & Base ───────────────────────────────────────────────── */
-*, *::before, *::after {
+
+/* Skip link */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: 100000;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--bg);
+    background: var(--accent);
+    padding: var(--space-2) var(--space-4);
+    text-decoration: none;
+}
+
+.skip-link:focus-visible {
+    position: fixed;
+    left: var(--space-4);
+    top: var(--space-4);
+    width: auto;
+    height: auto;
+    overflow: visible;
+    font-weight: 700;
+    z-index: 100000;
+}
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -123,9 +154,17 @@ body::before {
     color: var(--selection-fg);
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
-::-webkit-scrollbar-thumb { background: var(--scrollbar-fg); }
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-fg);
+}
 
 :focus-visible {
     outline: 2px solid var(--accent);
@@ -171,6 +210,7 @@ section {
 
 /* Reserve left gutter whenever desktop rail is shown so it never overlaps text */
 @media (min-width: 1280px) {
+
     main,
     #footer {
         padding-left: var(--rail-gutter);
@@ -254,15 +294,35 @@ section {
 
 .boot-line {
     opacity: 0;
-    animation: boot-fade 0.25s var(--ease) forwards;
+    animation: boot-fade 0.16s var(--ease) forwards;
 }
 
-.boot-line:nth-child(1) { animation-delay: 0.08s; }
-.boot-line:nth-child(2) { animation-delay: 0.3s; }
-.boot-line:nth-child(3) { animation-delay: 0.55s; color: var(--accent); }
+.boot-line:nth-child(1) {
+    animation-delay: 0.04s;
+}
+
+.boot-line:nth-child(2) {
+    animation-delay: 0.16s;
+}
+
+.boot-line:nth-child(3) {
+    animation-delay: 0.28s;
+    color: var(--accent);
+}
+
+.boot-line:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.boot-line:nth-child(3) {
+    animation-delay: 0.55s;
+    color: var(--accent);
+}
 
 @keyframes boot-fade {
-    to { opacity: 1; }
+    to {
+        opacity: 1;
+    }
 }
 
 /* ── 5. Section Rail (desktop left nav >= 1280px) ──────────────────── */
@@ -328,7 +388,9 @@ section {
 }
 
 @media (max-width: 1279px) {
-    #section-rail { display: none; }
+    #section-rail {
+        display: none;
+    }
 }
 
 /* ── 6. Statusline (vim-style bottom bar) ──────────────────────────── */
@@ -428,10 +490,17 @@ section {
     transition: color var(--dur-fast) var(--ease);
 }
 
-#theme-toggle:hover { color: var(--accent); }
+#theme-toggle:hover {
+    color: var(--accent);
+}
 
-[data-theme="dark"] .icon-moon { display: none; }
-[data-theme="light"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon {
+    display: none;
+}
+
+[data-theme="light"] .icon-sun {
+    display: none;
+}
 
 #mobile-menu-btn {
     display: none;
@@ -446,9 +515,12 @@ section {
     flex-shrink: 0;
 }
 
-#mobile-menu-btn:hover { color: var(--accent); }
+#mobile-menu-btn:hover {
+    color: var(--accent);
+}
 
 @media (max-width: 768px) {
+
     #statusline-file,
     #cmd-trigger {
         display: none;
@@ -465,6 +537,7 @@ section {
 }
 
 @media (max-width: 380px) {
+
     #statusline-mode,
     #statusline-section,
     #statusline-scroll {
@@ -509,7 +582,9 @@ section {
     transition: color var(--dur-fast) var(--ease);
 }
 
-.mobile-nav-link:hover { color: var(--accent); }
+.mobile-nav-link:hover {
+    color: var(--accent);
+}
 
 #mobile-menu-close {
     position: absolute;
@@ -592,7 +667,9 @@ section {
     outline: none;
 }
 
-#cmd-input::placeholder { color: var(--text-muted); }
+#cmd-input::placeholder {
+    color: var(--text-muted);
+}
 
 .cmd-esc {
     font-family: var(--font-mono);
@@ -621,7 +698,9 @@ section {
     transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-#cmd-results li:last-child { border-bottom: none; }
+#cmd-results li:last-child {
+    border-bottom: none;
+}
 
 #cmd-results li:hover,
 #cmd-results li.is-selected {
@@ -715,8 +794,15 @@ section {
 }
 
 @keyframes cursor-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
 }
 
 .hero-statement {
@@ -785,9 +871,9 @@ section {
     border: 1px solid var(--border);
     text-decoration: none;
     transition: border-color var(--dur-fast) var(--ease),
-                color var(--dur-fast) var(--ease),
-                background-color var(--dur-fast) var(--ease),
-                transform var(--dur-fast) var(--ease);
+        color var(--dur-fast) var(--ease),
+        background-color var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease);
 }
 
 .cta-btn svg {
@@ -840,8 +926,8 @@ section {
     display: flex;
     flex-direction: column;
     transition: border-color var(--dur-fast) var(--ease),
-                background-color var(--dur-fast) var(--ease),
-                transform var(--dur-fast) var(--ease);
+        background-color var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease);
     position: relative;
 }
 
@@ -1074,8 +1160,8 @@ section {
     align-items: center;
     gap: var(--space-2);
     transition: color var(--dur-fast) var(--ease),
-                border-color var(--dur-fast) var(--ease),
-                background-color var(--dur-fast) var(--ease);
+        border-color var(--dur-fast) var(--ease),
+        background-color var(--dur-fast) var(--ease);
 }
 
 .filter-count {
@@ -1107,8 +1193,8 @@ section {
     background: var(--bg-surface);
     padding: var(--space-5);
     transition: border-color var(--dur-fast) var(--ease),
-                background-color var(--dur-fast) var(--ease),
-                transform var(--dur-fast) var(--ease);
+        background-color var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease);
 }
 
 .compact-card:hover {
@@ -1151,8 +1237,8 @@ section {
     opacity: 0.6;
     flex-shrink: 0;
     transition: transform var(--dur-fast) var(--ease),
-                color var(--dur-fast) var(--ease),
-                opacity var(--dur-fast) var(--ease);
+        color var(--dur-fast) var(--ease),
+        opacity var(--dur-fast) var(--ease);
 }
 
 .compact-card:hover .card-arrow,
@@ -1189,8 +1275,15 @@ section {
     line-height: 1.55;
 }
 
-.compact-summary strong { color: var(--text); }
-.compact-summary a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.compact-summary strong {
+    color: var(--text);
+}
+
+.compact-summary a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
 
 /* Details/expand */
 .compact-card details {
@@ -1209,7 +1302,9 @@ section {
     user-select: none;
 }
 
-.compact-card details summary::-webkit-details-marker { display: none; }
+.compact-card details summary::-webkit-details-marker {
+    display: none;
+}
 
 .compact-card details summary::before {
     content: '+ ';
@@ -1233,6 +1328,46 @@ section {
     .compact-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* ── 13b. Show All Projects Toggle ─────────────────────────────────── */
+.toggle-projects-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    margin-top: var(--space-5);
+    padding: var(--space-3) var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    background: none;
+    border: 1px dashed var(--border);
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease),
+        border-color var(--dur-fast) var(--ease),
+        background-color var(--dur-fast) var(--ease);
+}
+
+.toggle-projects-btn[hidden] {
+    display: none;
+}
+
+.toggle-projects-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-tint);
+}
+
+.toggle-projects-btn .toggle-projects-hint {
+    transition: transform var(--dur-fast) var(--ease);
+}
+
+.toggle-projects-btn.is-expanded .toggle-projects-hint {
+    transform: rotate(180deg);
 }
 
 /* ── 14. Timeline (Experience) ─────────────────────────────────────── */
@@ -1276,7 +1411,7 @@ section {
     bottom: -7px;
     left: 50%;
     width: 1px;
-    background: var(--border);
+    background: color-mix(in srgb, var(--accent) 28%, var(--border));
     transform: translateX(-50%);
 }
 
@@ -1368,8 +1503,8 @@ section {
     border: 1px solid var(--border);
     background: var(--bg-surface);
     transition: border-color var(--dur-fast) var(--ease),
-                background-color var(--dur-fast) var(--ease),
-                transform var(--dur-fast) var(--ease);
+        background-color var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease);
 }
 
 .win-card:hover {
@@ -1531,8 +1666,8 @@ section {
     position: relative;
     overflow: hidden;
     transition: border-color var(--dur-fast) var(--ease),
-                background-color var(--dur-fast) var(--ease),
-                transform var(--dur-fast) var(--ease);
+        background-color var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease);
 }
 
 .profile-card:hover {
@@ -1553,24 +1688,20 @@ section {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        110deg,
-        transparent 30%,
-        rgba(255, 180, 84, 0.05) 50%,
-        transparent 70%
-    );
+    background: linear-gradient(110deg,
+            transparent 30%,
+            rgba(255, 180, 84, 0.05) 50%,
+            transparent 70%);
     background-size: 200% 100%;
     animation: shimmer 2s ease-in-out infinite;
     pointer-events: none;
 }
 
 [data-theme="light"] .profile-card::after {
-    background: linear-gradient(
-        110deg,
-        transparent 30%,
-        rgba(166, 52, 8, 0.06) 50%,
-        transparent 70%
-    );
+    background: linear-gradient(110deg,
+            transparent 30%,
+            rgba(166, 52, 8, 0.06) 50%,
+            transparent 70%);
     background-size: 200% 100%;
 }
 
@@ -1579,8 +1710,13 @@ section {
 }
 
 @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
 }
 
 .profile-platform {
@@ -1603,7 +1739,7 @@ section {
 .cf-rank-dot {
     width: 8px;
     height: 8px;
-    background: #008000;
+    background: #22c55e;
     display: inline-block;
     flex-shrink: 0;
 }
@@ -1676,8 +1812,8 @@ section {
     padding: var(--space-1) var(--space-3);
     letter-spacing: 0.02em;
     transition: border-color var(--dur-fast) var(--ease),
-                color var(--dur-fast) var(--ease),
-                transform var(--dur-fast) var(--ease);
+        color var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease);
 }
 
 .skill-tags span:hover {
@@ -1742,13 +1878,20 @@ section {
     align-items: center;
     gap: var(--space-2);
     transition: border-color var(--dur-fast) var(--ease),
-                color var(--dur-fast) var(--ease);
+        color var(--dur-fast) var(--ease);
 }
 
-.copy-btn .check-icon { display: none; }
+.copy-btn .check-icon {
+    display: none;
+}
 
-.copy-btn.copied .copy-icon { display: none; }
-.copy-btn.copied .check-icon { display: inline-block; }
+.copy-btn.copied .copy-icon {
+    display: none;
+}
+
+.copy-btn.copied .check-icon {
+    display: inline-block;
+}
 
 .copy-btn:hover,
 .copy-btn.copied {
@@ -1773,8 +1916,8 @@ section {
     background: var(--bg-surface);
     padding: var(--space-2) var(--space-4);
     transition: color var(--dur-fast) var(--ease),
-                border-color var(--dur-fast) var(--ease),
-                transform var(--dur-fast) var(--ease);
+        border-color var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease);
 }
 
 .contact-socials a:hover {
@@ -1801,10 +1944,10 @@ section {
     opacity: 0;
     translate: 0 18px;
     transition: opacity var(--dur-reveal) var(--ease),
-                translate var(--dur-reveal) var(--ease),
-                border-color var(--dur-fast) var(--ease),
-                background-color var(--dur-fast) var(--ease),
-                transform var(--dur-fast) var(--ease);
+        translate var(--dur-reveal) var(--ease),
+        border-color var(--dur-fast) var(--ease),
+        background-color var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease);
 }
 
 .reveal.is-visible {
@@ -1813,11 +1956,25 @@ section {
 }
 
 /* Stagger only while revealing; reset delay immediately after or on hover */
-.reveal.is-visible:not(.reveal-settled):nth-child(2) { transition-delay: 60ms; }
-.reveal.is-visible:not(.reveal-settled):nth-child(3) { transition-delay: 120ms; }
-.reveal.is-visible:not(.reveal-settled):nth-child(4) { transition-delay: 180ms; }
-.reveal.is-visible:not(.reveal-settled):nth-child(5) { transition-delay: 240ms; }
-.reveal.is-visible:not(.reveal-settled):nth-child(6) { transition-delay: 300ms; }
+.reveal.is-visible:not(.reveal-settled):nth-child(2) {
+    transition-delay: 60ms;
+}
+
+.reveal.is-visible:not(.reveal-settled):nth-child(3) {
+    transition-delay: 120ms;
+}
+
+.reveal.is-visible:not(.reveal-settled):nth-child(4) {
+    transition-delay: 180ms;
+}
+
+.reveal.is-visible:not(.reveal-settled):nth-child(5) {
+    transition-delay: 240ms;
+}
+
+.reveal.is-visible:not(.reveal-settled):nth-child(6) {
+    transition-delay: 300ms;
+}
 
 .reveal.is-visible:hover {
     transition-delay: 0s;
@@ -1825,24 +1982,36 @@ section {
 
 /* ── 21. Reduced Motion ────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
 
-    html { scroll-behavior: auto; }
+    html {
+        scroll-behavior: auto;
+    }
 
     .reveal {
         opacity: 1;
         translate: none;
     }
 
-    #boot-overlay { display: none; }
+    #boot-overlay {
+        display: none;
+    }
 
-    .cursor-block { animation: none; opacity: 1; }
+    .cursor-block {
+        animation: none;
+        opacity: 1;
+    }
 
-    .profile-card::after { display: none; }
+    .profile-card::after {
+        display: none;
+    }
 }
 
 /* ── 22. Mobile Section Padding & Small Screens ────────────────────── */
@@ -1881,17 +2050,34 @@ section {
 
 /* ── 23. Print ─────────────────────────────────────────────────────── */
 @media print {
-    #statusline, #section-rail, #boot-overlay, #cmd-palette,
-    #mobile-menu, #mobile-menu-btn, #theme-toggle {
+
+    #statusline,
+    #section-rail,
+    #boot-overlay,
+    #cmd-palette,
+    #mobile-menu,
+    #mobile-menu-btn,
+    #theme-toggle {
         display: none !important;
     }
 
-    main, #footer {
+    main,
+    #footer {
         padding-left: 0 !important;
         padding-right: 0 !important;
     }
 
-    body { background: white; color: black; }
-    section { padding: 24px 0; }
-    .reveal { opacity: 1; translate: none; }
+    body {
+        background: white;
+        color: black;
+    }
+
+    section {
+        padding: 24px 0;
+    }
+
+    .reveal {
+        opacity: 1;
+        translate: none;
+    }
 }

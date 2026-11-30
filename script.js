@@ -6,21 +6,33 @@
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ── Boot Overlay (once per session, <1.2s) ─────────────────────────
+    // ── Boot Overlay (once per session, skippable, 500ms) ───────────────
     const bootOverlay = document.getElementById('boot-overlay');
     const alreadyBooted = Boolean(sessionStorage.getItem('booted'));
     let typingDelay = 150;
+    let bootTimer = null;
+
+    function handleBootKey() {
+        dismissBoot();
+    }
+
+    function dismissBoot() {
+        if (!bootOverlay || bootOverlay.classList.contains('boot-done')) return;
+        clearTimeout(bootTimer);
+        document.removeEventListener('keydown', handleBootKey);
+        bootOverlay.classList.add('boot-done');
+        setTimeout(() => bootOverlay.remove(), 450);
+    }
 
     if (bootOverlay) {
         if (alreadyBooted || prefersReduced) {
             bootOverlay.remove();
         } else {
             sessionStorage.setItem('booted', '1');
-            typingDelay = 1150;
-            setTimeout(() => {
-                bootOverlay.classList.add('boot-done');
-                setTimeout(() => bootOverlay.remove(), 450);
-            }, 950);
+            typingDelay = 650;
+            bootTimer = setTimeout(dismissBoot, 500);
+            bootOverlay.addEventListener('click', dismissBoot);
+            document.addEventListener('keydown', handleBootKey);
         }
     }
 
@@ -39,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── Typing Effect ─────────────────────────────────────────────────
     const typingTarget = document.getElementById('typing-target');
     if (typingTarget) {
-        const textToType = '500+ Problems Solved · CS Undergraduate · Arch Linux & Neovim';
+        const textToType = 'Systems, Algorithms & Applications · Open to SWE / SDE Roles';
         let charIndex = 0;
 
         if (prefersReduced) {
@@ -198,6 +210,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenuClose = document.getElementById('mobile-menu-close');
 
+    function getFocusableElements(container) {
+        return Array.from(container.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ));
+    }
+
+    function trapFocus(container, e) {
+        if (e.key !== 'Tab') return;
+        const focusable = getFocusableElements(container);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!container.contains(document.activeElement)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+            return;
+        }
+        if (e.shiftKey) {
+            if (document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            }
+        } else {
+            if (document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    }
+
     function openMobileMenu() {
         if (!mobileMenu) return;
         mobileMenu.classList.add('is-open');
@@ -206,6 +248,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
         if (mobileMenuClose) mobileMenuClose.focus();
+        mobileMenu._trapHandler = (e) => trapFocus(mobileMenu, e);
+        mobileMenu.addEventListener('keydown', mobileMenu._trapHandler);
     }
 
     function closeMobileMenu(restoreFocus = false) {
@@ -215,6 +259,9 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileMenu.setAttribute('inert', '');
         if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
+        if (mobileMenu._trapHandler) {
+            mobileMenu.removeEventListener('keydown', mobileMenu._trapHandler);
+        }
         if (restoreFocus && mobileMenuBtn) mobileMenuBtn.focus();
     }
 
@@ -234,6 +281,27 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── Project Filter Tabs ───────────────────────────────────────────
     const filterBtns = document.querySelectorAll('.filter-btn');
     const compactCards = document.querySelectorAll('.compact-card');
+    const showAllBtn = document.getElementById('show-all-projects');
+    let allProjectsShown = false;
+
+    function syncShowAllBtn(isVisible) {
+        if (!showAllBtn) return;
+        showAllBtn.hidden = !isVisible;
+        showAllBtn.classList.toggle('is-expanded', allProjectsShown);
+        showAllBtn.setAttribute('aria-expanded', allProjectsShown ? 'true' : 'false');
+        const label = showAllBtn.querySelector('.toggle-projects-label');
+        if (label) {
+            label.textContent = allProjectsShown ? 'Show fewer projects' : 'Show all 14 projects';
+        }
+    }
+
+    function applyDefaultVisibility() {
+        compactCards.forEach(card => {
+            const visible = allProjectsShown || card.hasAttribute('data-default-visible');
+            card.classList.toggle('is-hidden', !visible);
+            if (visible) revealElement(card);
+        });
+    }
 
     function applyFilter(filter) {
         filterBtns.forEach(b => {
@@ -242,18 +310,36 @@ document.addEventListener('DOMContentLoaded', () => {
             b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
 
-        compactCards.forEach(card => {
-            const match = filter === 'all' || card.getAttribute('data-category') === filter;
-            card.classList.toggle('is-hidden', !match);
-            if (match) revealElement(card);
-        });
+        if (filter !== 'all') {
+            syncShowAllBtn(false);
+            compactCards.forEach(card => {
+                const match = card.getAttribute('data-category') === filter;
+                card.classList.toggle('is-hidden', !match);
+                if (match) revealElement(card);
+            });
+        } else {
+            syncShowAllBtn(true);
+            applyDefaultVisibility();
+        }
     }
+
+    // Apply default visibility on init
+    syncShowAllBtn(true);
+    applyDefaultVisibility();
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             applyFilter(btn.getAttribute('data-filter'));
         });
     });
+
+    if (showAllBtn) {
+        showAllBtn.addEventListener('click', () => {
+            allProjectsShown = !allProjectsShown;
+            syncShowAllBtn(true);
+            applyDefaultVisibility();
+        });
+    }
 
     // ── Command Palette (Ctrl+K or /) ─────────────────────────────────
     const cmdPalette = document.getElementById('cmd-palette');
@@ -272,6 +358,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!el) return;
 
         if (el.classList.contains('compact-card') && el.classList.contains('is-hidden')) {
+            if (!el.hasAttribute('data-default-visible')) {
+                allProjectsShown = true;
+            }
             applyFilter('all');
         }
         revealElement(el);
@@ -284,7 +373,16 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => el.classList.remove('is-highlighted'), 1400);
     }
 
+    // ── Auto-generate project commands from DOM ───────────────────────
+    const categoryLabels = {
+        algorithms: 'Algorithms',
+        apps: 'Apps',
+        ml: 'ML',
+        ai: 'AI',
+    };
+
     const commands = [
+        { label: 'Home', hint: '00 Section', action: () => jumpToSection('#hero') },
         { label: 'Work', hint: '01 Section', action: () => jumpToSection('#work') },
         { label: 'Experience', hint: '02 Section', action: () => jumpToSection('#experience') },
         { label: 'Wins', hint: '03 Section', action: () => jumpToSection('#wins') },
@@ -293,25 +391,50 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: 'Contact', hint: '06 Section', action: () => jumpToSection('#contact') },
         { label: 'Resume', hint: 'PDF', action: () => window.open('assets/resume.pdf', '_blank', 'noopener,noreferrer') },
         { label: 'Toggle Theme', hint: 'Dark / Light', action: () => themeToggle && themeToggle.click() },
-        // Projects
-        { label: 'Redis Server Engine', hint: 'Featured · C++17', action: () => jumpToProject('#proj-redis') },
-        { label: 'SQLite Database Engine', hint: 'Featured · C++23', action: () => jumpToProject('#proj-sqlite') },
-        { label: 'Git Implementation', hint: 'Featured · C++23', action: () => jumpToProject('#proj-git') },
-        { label: 'TextEngine', hint: 'Algorithms · C++14', action: () => jumpToProject('#proj-textengine') },
-        { label: 'AlgorithmBench', hint: 'Algorithms · C++11', action: () => jumpToProject('#proj-algobench') },
-        { label: 'TermiChat', hint: 'Algorithms · Bash', action: () => jumpToProject('#proj-termichat') },
-        { label: 'AuroraDash', hint: 'Apps · React', action: () => jumpToProject('#proj-auroradash') },
-        { label: 'PySql Client', hint: 'Apps · Python', action: () => jumpToProject('#proj-pysql') },
-        { label: 'STARK', hint: 'Apps · JavaScript', action: () => jumpToProject('#proj-stark') },
-        { label: 'DineFlow', hint: 'Apps · Java', action: () => jumpToProject('#proj-dineflow') },
-        { label: 'Classic Games Suite', hint: 'Apps · Python', action: () => jumpToProject('#proj-games') },
-        { label: 'Stock Price Prediction', hint: 'ML · TensorFlow', action: () => jumpToProject('#proj-stock') },
-        { label: 'NGO Program Impact & Volunteer Analytics', hint: 'ML · Streamlit', action: () => jumpToProject('#proj-ngo') },
-        { label: 'Business Entity Resolution', hint: 'ML · LightGBM', action: () => jumpToProject('#proj-entity') },
-        { label: 'OpenSpec AI', hint: 'AI · Node.js', action: () => jumpToProject('#proj-openspec') },
-        { label: 'RetroStream 2000 / Local2Stream', hint: 'AI · Python', action: () => jumpToProject('#proj-retrostream') },
-        { label: 'Rytex AI', hint: 'AI · Gemini', action: () => jumpToProject('#proj-rytex') },
     ];
+
+    // Dynamically generate project entries from #work article[id]
+    document.querySelectorAll('#work article[id]').forEach(article => {
+        const id = article.id;
+        const heading = article.querySelector('h3');
+        const label = heading ? (heading.textContent || '').replace(/\s+/g, ' ').trim() : id;
+        const isFeatured = article.classList.contains('featured-card');
+
+        let hint = '';
+        let keywords = '';
+
+        if (isFeatured) {
+            const monoStack = article.querySelector('.mono-stack')?.textContent.replace(/\s+/g, ' ').trim() || '';
+            const primaryStack = monoStack.split('•')[0]?.trim() || '';
+            hint = primaryStack ? `Featured · ${primaryStack}` : 'Featured';
+            keywords = monoStack;
+        } else {
+            const rawCat = (article.getAttribute('data-category') || '').toLowerCase();
+            const catLabel = categoryLabels[rawCat] || (rawCat ? rawCat.charAt(0).toUpperCase() + rawCat.slice(1) : 'Project');
+            const tags = Array.from(article.querySelectorAll('.tech-tags span'))
+                .map(s => s.textContent.trim())
+                .filter(Boolean);
+            hint = tags[0] ? `${catLabel} · ${tags[0]}` : catLabel;
+            keywords = tags.join(' ');
+        }
+
+        commands.push({
+            label,
+            hint,
+            keywords,
+            action: () => jumpToProject('#' + id),
+        });
+    });
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;',
+        }[ch]));
+    }
 
     let selectedIndex = 0;
     let filteredCommands = [...commands];
@@ -324,9 +447,13 @@ document.addEventListener('DOMContentLoaded', () => {
         cmdPalette.removeAttribute('inert');
         if (cmdInput) {
             cmdInput.value = '';
+            cmdInput.setAttribute('aria-expanded', 'true');
             cmdInput.focus();
         }
         renderResults('');
+        // Add focus trap
+        cmdPalette._trapHandler = (e) => trapFocus(cmdPalette, e);
+        cmdPalette.addEventListener('keydown', cmdPalette._trapHandler);
     }
 
     function closeCmdPalette(restoreFocus = false) {
@@ -334,6 +461,13 @@ document.addEventListener('DOMContentLoaded', () => {
         cmdPalette.classList.remove('is-open');
         cmdPalette.setAttribute('aria-hidden', 'true');
         cmdPalette.setAttribute('inert', '');
+        if (cmdInput) {
+            cmdInput.setAttribute('aria-expanded', 'false');
+            cmdInput.setAttribute('aria-activedescendant', '');
+        }
+        if (cmdPalette._trapHandler) {
+            cmdPalette.removeEventListener('keydown', cmdPalette._trapHandler);
+        }
         if (restoreFocus && lastFocusedBeforeCmd instanceof HTMLElement) {
             lastFocusedBeforeCmd.focus();
         }
@@ -343,21 +477,28 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!cmdResults) return;
         const q = query.toLowerCase().trim();
         filteredCommands = q
-            ? commands.filter(c => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q))
+            ? commands.filter(c =>
+                c.label.toLowerCase().includes(q) ||
+                c.hint.toLowerCase().includes(q) ||
+                (c.keywords && c.keywords.toLowerCase().includes(q))
+            )
             : [...commands];
 
         selectedIndex = 0;
         if (filteredCommands.length === 0) {
             cmdResults.innerHTML = '<li role="option" aria-disabled="true"><span>No matches</span><span class="cmd-hint">ESC</span></li>';
+            if (cmdInput) cmdInput.setAttribute('aria-activedescendant', '');
             return;
         }
 
         cmdResults.innerHTML = filteredCommands.map((cmd, i) =>
-            `<li role="option" data-index="${i}" aria-selected="${i === 0}" class="${i === 0 ? 'is-selected' : ''}">
-                <span>${cmd.label}</span>
-                <span class="cmd-hint">${cmd.hint}</span>
+            `<li role="option" id="cmd-opt-${i}" data-index="${i}" aria-selected="${i === 0}" class="${i === 0 ? 'is-selected' : ''}">
+                <span>${escapeHtml(cmd.label)}</span>
+                <span class="cmd-hint">${escapeHtml(cmd.hint)}</span>
             </li>`
         ).join('');
+
+        if (cmdInput) cmdInput.setAttribute('aria-activedescendant', 'cmd-opt-0');
     }
 
     function updateSelected() {
@@ -368,6 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
             li.setAttribute('aria-selected', active ? 'true' : 'false');
             if (active) li.scrollIntoView({ block: 'nearest' });
         });
+        if (cmdInput) cmdInput.setAttribute('aria-activedescendant', `cmd-opt-${selectedIndex}`);
     }
 
     function executeSelected() {
@@ -483,20 +625,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // Single source of truth for fallback ratings
     const FALLBACK = {
         codechef:   { rating: 1616, stars: 3 },
-        codeforces: { rating: 1243, rank: 'Pupil', color: '#008000' },
+        codeforces: { rating: 1243, rank: 'Pupil', color: '#22c55e' },
     };
 
     const CF_RANK_COLORS = {
         'newbie':                    '#808080',
-        'pupil':                     '#008000',
-        'specialist':                '#03A89E',
-        'expert':                    '#0000FF',
-        'candidate master':          '#AA00AA',
-        'master':                    '#FF8C00',
-        'international master':      '#FF8C00',
-        'grandmaster':               '#FF0000',
-        'international grandmaster': '#FF0000',
-        'legendary grandmaster':     '#FF0000',
+        'pupil':                     '#22c55e',
+        'specialist':                '#06b6d4',
+        'expert':                    '#3b82f6',
+        'candidate master':          '#c084fc',
+        'master':                    '#f97316',
+        'international master':      '#f97316',
+        'grandmaster':               '#ef4444',
+        'international grandmaster': '#ef4444',
+        'legendary grandmaster':     '#ef4444',
     };
 
     function cfRankColor(rank) {
@@ -519,11 +661,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateRating(el, newValue) {
         if (!el) return;
-        el.setAttribute('data-target', newValue);
+        const numericValue = Number(newValue);
+        if (!Number.isFinite(numericValue)) return;
+        // Prevent re-animation if the value hasn't changed
+        if (parseInt(el.getAttribute('data-target'), 10) === numericValue) return;
+        el.setAttribute('data-target', numericValue);
         if (el.dataset.counted === '1' && !prefersReduced) {
-            animateCountUp(el, newValue, 900);
+            animateCountUp(el, numericValue, 900);
         } else {
-            el.textContent = newValue;
+            el.textContent = numericValue;
         }
     }
 
@@ -555,14 +701,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const data = await res.json();
                 const rating =
-                    data.currentRating ??
                     data.highestRating ??
+                    data.currentRating ??
                     data.rating ??
                     null;
 
                 if (!rating) continue;
 
-                const stars = getCodechefStars(rating);
+                const stars = getCodechefStars(Number(rating));
                 updateRating(ratingEl, rating);
 
                 const starsEl = document.getElementById('codechef-stars');

@@ -31,32 +31,33 @@
 - **Custom `::selection`** color, slim themed scrollbar, visible `:focus-visible` rings in accent color
 
 ### Navigation
+- **Skip link** — visually hidden `Skip to content` link revealed on `:focus-visible`
 - **Vim-style statusline** — fixed bottom bar showing current section, scroll percentage, and theme toggle
-- **Section rail** — slim left nav on desktop (≥1280px) with numbered section index and active marker
-- **Mobile menu** — full-screen section list triggered from statusline, with real `<button>`s, `aria-expanded`, and Escape-to-close
-- **Command palette** — `Ctrl+K` or `/` opens a fuzzy-searchable jump menu for sections, projects, resume, and theme toggle
+- **Section rail** — slim left nav on desktop (≥1280px) with numbered section index (`00`–`06`) and active marker
+- **Mobile menu** — focus-trapped full-screen section list triggered from statusline, with real `<button>`s, `aria-expanded`, and Escape-to-close
+- **Command palette** — `Ctrl+K` or `/` opens an ARIA combobox jump menu dynamically populated from `#work article[id]`, sections, resume, and theme toggle
 
 ### Content Sections
-- **Hero** — large serif name with italic emphasis, typing effect, stat tiles, and CTA buttons with arrow micro-interactions
-- **Work** — 3 featured bento cards (Redis, SQLite, Git) with flow strips, plus 14 compact filterable cards with `<details>` expand
-- **Experience** — vertical timeline with education, leadership, and internship entries
+- **Hero** — Software Engineer positioning, large serif name with italic emphasis, typing effect, stat tiles, and CTA buttons with arrow micro-interactions
+- **Work** — 3 featured bento cards (Redis, SQLite, Git) with flow strips, plus 14 compact filterable cards (6 shown by default with a `"Show all 14 projects"` toggle) with `<details>` expand
+- **Experience** — reverse-chronological vertical timeline with leadership, internship, and education entries
 - **Wins** — tiered hierarchy: 1st-place cards accented, 2nd/3rd medium, smaller entries as quiet dashed rows
 - **Profiles** — LeetCode, CodeChef, Codeforces, HackerRank with large mono rating numbers and shimmer loading state
 - **Skills** — three groups (Languages, Data & ML, Systems & Tools) as mono tags
 - **Contact** — serif headline, email with copy-to-clipboard, inline SVG social icons
 
 ### Live Data
-- **CodeChef rating & stars** — fetched on load via `codechef-api.vercel.app`; retries through `allorigins.win` CORS proxy; star tier calculated client-side
-- **Codeforces rating & rank** — fetched from official API; rank color shown as a dot, rank text stays legible in theme color
-- **Hardcoded fallbacks** — real values in the HTML (not 0), displayed instantly; live data replaces them silently on success
+- **CodeChef rating & stars** — fetched on load via `codechef-api.vercel.app` (prioritizing `highestRating` to match Max Rating); retries through `allorigins.win` CORS proxy; star tier calculated client-side
+- **Codeforces rating & rank** — fetched from official API; dark-theme-legible rank color shown as a dot, rank text stays legible in theme color
+- **Hardcoded fallbacks** — real values in the HTML (not 0), displayed instantly; live data replaces them silently on success without restarting count-up if unchanged
 
 ### Motion & Accessibility
 - **Scroll reveals** via `IntersectionObserver` with staggered timing
-- **Boot-in sequence** — short skippable overlay (<1.2s, once per session)
+- **Boot-in sequence** — short skippable overlay (`500ms`, dismissible via click or keydown, once per session)
 - **Count-up** with single `requestAnimationFrame` function, easing, and animation cancellation
 - **All motion disabled** under `prefers-reduced-motion: reduce`
-- **Semantic HTML**, keyboard navigable, contrast ≥ 4.5:1, responsive from 320px
-- **JSON-LD Person schema**, Open Graph / Twitter meta tags, inline SVG favicon
+- **Semantic HTML**, modal focus trapping, ARIA combobox command palette, keyboard navigable, contrast ≥ 4.5:1, responsive from 320px
+- **JSON-LD Person schema**, canonical URL, Open Graph / Twitter (`summary_large_image`) meta tags, inline SVG favicon
 
 ### Responsive
 - **≥ 1280px** — section rail visible, 3-column project grid, full statusline
@@ -108,7 +109,7 @@ start index.html         # Windows
 }
 [data-theme="light"] {
     --bg:       #f3efe6;
-    --accent:   #c2410c;
+    --accent:   #a63408;
 }
 ```
 
@@ -121,7 +122,7 @@ const textToType = 'Your text here';
 ```js
 const FALLBACK = {
     codechef:   { rating: 1616, stars: 3 },
-    codeforces: { rating: 1243, rank: 'Pupil', color: '#008000' },
+    codeforces: { rating: 1243, rank: 'Pupil', color: '#22c55e' },
 };
 ```
 
