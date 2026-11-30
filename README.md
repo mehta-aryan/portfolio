@@ -135,5 +135,5 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 <div align="center">
-  <sub>Built by <a href="https://github.com/codev-aryan">mehta-aryan</a></sub>
+  <sub>Built by <a href="https://github.com/mehta-aryan">mehta-aryan</a></sub>
 </div>
