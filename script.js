@@ -1,122 +1,654 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   script.js — terminal-native editorial portfolio
+   Static HTML/CSS/JS, no frameworks. All motion respects prefers-reduced-motion.
+   ═══════════════════════════════════════════════════════════════════════ */
+
 document.addEventListener('DOMContentLoaded', () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ── Mobile Nav ────────────────────────────────────────────────────────────
-    const hamburger = document.querySelector('.hamburger-menu');
-    const navLinks  = document.querySelector('.nav-links');
-    const links     = document.querySelectorAll('.nav-link');
+    // ── Boot Overlay (once per session, skippable, 500ms) ───────────────
+    const bootOverlay = document.getElementById('boot-overlay');
+    const alreadyBooted = Boolean(sessionStorage.getItem('booted'));
+    let typingDelay = 150;
+    let bootTimer = null;
 
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        hamburger.classList.toggle('active');
-    });
-
-    links.forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            hamburger.classList.remove('active');
-        });
-    });
-
-    // ── Sticky Header ─────────────────────────────────────────────────────────
-    const header = document.querySelector('.main-header');
-    window.addEventListener('scroll', () => {
-        header.classList.toggle('scrolled', window.scrollY > 50);
-    });
-
-    // ── Typing Effect ─────────────────────────────────────────────────────────
-    const typingTarget = document.querySelector('.typing-effect');
-    if (typingTarget) {
-        const textToType = "Backend & Systems Engineer | 500+ Problems Solved";
-        let charIndex = 0;
-        function type() {
-            if (charIndex < textToType.length) {
-                typingTarget.textContent += textToType.charAt(charIndex++);
-                setTimeout(type, 70);
-            }
-        }
-        type();
+    function handleBootKey() {
+        dismissBoot();
     }
 
-    // ── Fade-in on Scroll ─────────────────────────────────────────────────────
-    const fadeObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
+    function dismissBoot() {
+        if (!bootOverlay || bootOverlay.classList.contains('boot-done')) return;
+        clearTimeout(bootTimer);
+        document.removeEventListener('keydown', handleBootKey);
+        bootOverlay.classList.add('boot-done');
+        setTimeout(() => bootOverlay.remove(), 450);
+    }
+
+    if (bootOverlay) {
+        if (alreadyBooted || prefersReduced) {
+            bootOverlay.remove();
+        } else {
+            sessionStorage.setItem('booted', '1');
+            typingDelay = 650;
+            bootTimer = setTimeout(dismissBoot, 500);
+            bootOverlay.addEventListener('click', dismissBoot);
+            document.addEventListener('keydown', handleBootKey);
+        }
+    }
+
+    // ── Theme Toggle ──────────────────────────────────────────────────
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
         });
-    }, { threshold: 0.1 });
+    }
 
-    document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+    // ── Typing Effect ─────────────────────────────────────────────────
+    const typingTarget = document.getElementById('typing-target');
+    if (typingTarget) {
+        const textToType = 'Systems, Algorithms & Applications · Open to SWE / SDE Roles';
+        let charIndex = 0;
 
-    // ── Count-Up Animation ────────────────────────────────────────────────────
-    function runCountUp(target) {
-        const targetValue = +target.getAttribute('data-target');
-        let current       = 0;
-        const steps       = 2000 / 50;
-        const increment   = targetValue / steps;
-
-        const counter = setInterval(() => {
-            current += increment;
-            if (current >= targetValue) {
-                target.textContent = Math.floor(targetValue);
-                clearInterval(counter);
-            } else {
-                target.textContent = Math.floor(current);
+        if (prefersReduced) {
+            typingTarget.textContent = textToType;
+        } else {
+            function typeNext() {
+                if (charIndex < textToType.length) {
+                    typingTarget.textContent += textToType.charAt(charIndex++);
+                    setTimeout(typeNext, 42);
+                }
             }
-        }, 50);
+            setTimeout(typeNext, typingDelay);
+        }
+    }
+
+    // ── Scroll Reveal ─────────────────────────────────────────────────
+    function revealElement(el) {
+        el.classList.add('is-visible');
+        setTimeout(() => el.classList.add('reveal-settled'), 950);
+    }
+
+    if (!prefersReduced) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    revealElement(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    } else {
+        document.querySelectorAll('.reveal').forEach(el => {
+            el.classList.add('is-visible', 'reveal-settled');
+        });
+    }
+
+    // ── Count-Up Animation (single rAF function with cancellation) ────
+    const activeAnimations = new WeakMap();
+
+    function animateCountUp(el, targetValue, duration = 1200, explicitStart = null) {
+        if (activeAnimations.has(el)) {
+            cancelAnimationFrame(activeAnimations.get(el));
+        }
+
+        const parsedCurrent = parseInt(el.textContent, 10);
+        const startValue = explicitStart !== null
+            ? explicitStart
+            : (Number.isFinite(parsedCurrent) ? parsedCurrent : 0);
+
+        if (startValue === targetValue) {
+            el.textContent = targetValue;
+            return;
+        }
+
+        const startTime = performance.now();
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = easeOutCubic(progress);
+            const current = Math.round(startValue + (targetValue - startValue) * eased);
+
+            el.textContent = current;
+
+            if (progress < 1) {
+                activeAnimations.set(el, requestAnimationFrame(step));
+            } else {
+                el.textContent = targetValue;
+                activeAnimations.delete(el);
+            }
+        }
+
+        activeAnimations.set(el, requestAnimationFrame(step));
     }
 
     const countUpObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                runCountUp(entry.target);
-                observer.unobserve(entry.target);
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-target'), 10);
+                el.dataset.counted = '1';
+
+                if (target && !prefersReduced) {
+                    animateCountUp(el, target, 1200, 0);
+                } else if (target) {
+                    el.textContent = target;
+                }
+                observer.unobserve(el);
             }
         });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.4 });
 
     document.querySelectorAll('.rating-number').forEach(el => countUpObserver.observe(el));
 
-    // ── Active Nav Highlighting ───────────────────────────────────────────────
-    const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                links.forEach(l => l.classList.remove('active'));
-                const active = document.querySelector(`.nav-link[href="#${id}"]`);
-                if (active) active.classList.add('active');
+    // ── Deterministic Scroll-Spy & Statusline ─────────────────────────
+    const statusSection = document.getElementById('statusline-section');
+    const statusScroll = document.getElementById('statusline-scroll');
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+    const railLinks = Array.from(document.querySelectorAll('.rail-link'));
+    let scrollTicking = false;
+
+    function updateStatusAndRail() {
+        scrollTicking = false;
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+        if (statusScroll) {
+            statusScroll.textContent = percent + '%';
+        }
+
+        // Determine active section based on viewport trigger line
+        let activeId = sections[0]?.id || 'hero';
+        const atBottom = docHeight > 0 && scrollTop >= docHeight - 24;
+
+        if (atBottom && sections.length > 0) {
+            activeId = sections[sections.length - 1].id;
+        } else {
+            const probeY = scrollTop + window.innerHeight * 0.35;
+            for (const sec of sections) {
+                if (sec.offsetTop <= probeY) {
+                    activeId = sec.id;
+                }
             }
+        }
+
+        if (statusSection) {
+            statusSection.textContent = activeId;
+        }
+
+        railLinks.forEach(link => {
+            link.classList.toggle('is-active', link.getAttribute('data-section') === activeId);
         });
-    }, { rootMargin: '-50% 0px -50% 0px' });
+    }
 
-    document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateStatusAndRail);
+        }
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+        updateStatusAndRail();
+        if (window.innerWidth > 768) closeMobileMenu(false);
+    }, { passive: true });
+    updateStatusAndRail();
 
+    // ── Mobile Menu ───────────────────────────────────────────────────
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
 
-    // =========================================================================
-    // Real-time Ratings
-    // =========================================================================
+    function getFocusableElements(container) {
+        return Array.from(container.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ));
+    }
 
-    // Hardcoded fallbacks — shown instantly, replaced only on successful fetch
-    const FALLBACK = {
-        codechef:   { rating: 1616, stars: 3 },
-        codeforces: { rating: 1243, rank: 'Pupil', color: '#008000' },
+    function trapFocus(container, e) {
+        if (e.key !== 'Tab') return;
+        const focusable = getFocusableElements(container);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!container.contains(document.activeElement)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+            return;
+        }
+        if (e.shiftKey) {
+            if (document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            }
+        } else {
+            if (document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    }
+
+    function openMobileMenu() {
+        if (!mobileMenu) return;
+        mobileMenu.classList.add('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        mobileMenu.removeAttribute('inert');
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        if (mobileMenuClose) mobileMenuClose.focus();
+        mobileMenu._trapHandler = (e) => trapFocus(mobileMenu, e);
+        mobileMenu.addEventListener('keydown', mobileMenu._trapHandler);
+    }
+
+    function closeMobileMenu(restoreFocus = false) {
+        if (!mobileMenu || !mobileMenu.classList.contains('is-open')) return;
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        mobileMenu.setAttribute('inert', '');
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        if (mobileMenu._trapHandler) {
+            mobileMenu.removeEventListener('keydown', mobileMenu._trapHandler);
+        }
+        if (restoreFocus && mobileMenuBtn) mobileMenuBtn.focus();
+    }
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+    if (mobileMenuClose) mobileMenuClose.addEventListener('click', () => closeMobileMenu(true));
+
+    if (statusSection) {
+        statusSection.addEventListener('click', () => {
+            if (window.innerWidth <= 768) openMobileMenu();
+        });
+    }
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => closeMobileMenu(false));
+    });
+
+    // ── Project Filter Tabs ───────────────────────────────────────────
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const compactCards = document.querySelectorAll('.compact-card');
+    const showAllBtn = document.getElementById('show-all-projects');
+    let allProjectsShown = false;
+
+    function syncShowAllBtn(isVisible) {
+        if (!showAllBtn) return;
+        showAllBtn.hidden = !isVisible;
+        showAllBtn.classList.toggle('is-expanded', allProjectsShown);
+        showAllBtn.setAttribute('aria-expanded', allProjectsShown ? 'true' : 'false');
+        const label = showAllBtn.querySelector('.toggle-projects-label');
+        if (label) {
+            label.textContent = allProjectsShown ? 'Show fewer projects' : 'Show all 14 projects';
+        }
+    }
+
+    function applyDefaultVisibility() {
+        compactCards.forEach(card => {
+            const visible = allProjectsShown || card.hasAttribute('data-default-visible');
+            card.classList.toggle('is-hidden', !visible);
+            if (visible) revealElement(card);
+        });
+    }
+
+    function applyFilter(filter) {
+        filterBtns.forEach(b => {
+            const active = b.getAttribute('data-filter') === filter;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (filter !== 'all') {
+            syncShowAllBtn(false);
+            compactCards.forEach(card => {
+                const match = card.getAttribute('data-category') === filter;
+                card.classList.toggle('is-hidden', !match);
+                if (match) revealElement(card);
+            });
+        } else {
+            syncShowAllBtn(true);
+            applyDefaultVisibility();
+        }
+    }
+
+    // Apply default visibility on init
+    syncShowAllBtn(true);
+    applyDefaultVisibility();
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            applyFilter(btn.getAttribute('data-filter'));
+        });
+    });
+
+    if (showAllBtn) {
+        showAllBtn.addEventListener('click', () => {
+            allProjectsShown = !allProjectsShown;
+            syncShowAllBtn(true);
+            applyDefaultVisibility();
+        });
+    }
+
+    // ── Command Palette (Ctrl+K or /) ─────────────────────────────────
+    const cmdPalette = document.getElementById('cmd-palette');
+    const cmdInput = document.getElementById('cmd-input');
+    const cmdResults = document.getElementById('cmd-results');
+    const cmdTrigger = document.getElementById('cmd-trigger');
+    let lastFocusedBeforeCmd = null;
+
+    function jumpToSection(selector) {
+        const el = document.querySelector(selector);
+        if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+
+    function jumpToProject(selector) {
+        const el = document.querySelector(selector);
+        if (!el) return;
+
+        if (el.classList.contains('compact-card') && el.classList.contains('is-hidden')) {
+            if (!el.hasAttribute('data-default-visible')) {
+                allProjectsShown = true;
+            }
+            applyFilter('all');
+        }
+        revealElement(el);
+
+        const details = el.querySelector('details');
+        if (details) details.open = true;
+
+        el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'center' });
+        el.classList.add('is-highlighted');
+        setTimeout(() => el.classList.remove('is-highlighted'), 1400);
+    }
+
+    // ── Auto-generate project commands from DOM ───────────────────────
+    const categoryLabels = {
+        algorithms: 'Algorithms',
+        apps: 'Apps',
+        ml: 'ML',
+        ai: 'AI',
     };
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
+    const commands = [
+        { label: 'Home', hint: '00 Section', action: () => jumpToSection('#hero') },
+        { label: 'Work', hint: '01 Section', action: () => jumpToSection('#work') },
+        { label: 'Experience', hint: '02 Section', action: () => jumpToSection('#experience') },
+        { label: 'Wins', hint: '03 Section', action: () => jumpToSection('#wins') },
+        { label: 'Profiles', hint: '04 Section', action: () => jumpToSection('#profiles') },
+        { label: 'Skills', hint: '05 Section', action: () => jumpToSection('#skills') },
+        { label: 'Contact', hint: '06 Section', action: () => jumpToSection('#contact') },
+        { label: 'Resume', hint: 'PDF', action: () => window.open('assets/resume.pdf', '_blank', 'noopener,noreferrer') },
+        { label: 'Toggle Theme', hint: 'Dark / Light', action: () => themeToggle && themeToggle.click() },
+    ];
 
-    // Re-runs count-up if element was already animated before fetch returned
-    function updateRating(el, newValue) {
-        const alreadyAnimated = el.textContent !== '0';
-        el.setAttribute('data-target', newValue);
-        if (alreadyAnimated) runCountUp(el);
+    // Dynamically generate project entries from #work article[id]
+    document.querySelectorAll('#work article[id]').forEach(article => {
+        const id = article.id;
+        const heading = article.querySelector('h3');
+        const label = heading ? (heading.textContent || '').replace(/\s+/g, ' ').trim() : id;
+        const isFeatured = article.classList.contains('featured-card');
+
+        let hint = '';
+        let keywords = '';
+
+        if (isFeatured) {
+            const monoStack = article.querySelector('.mono-stack')?.textContent.replace(/\s+/g, ' ').trim() || '';
+            const primaryStack = monoStack.split('•')[0]?.trim() || '';
+            hint = primaryStack ? `Featured · ${primaryStack}` : 'Featured';
+            keywords = monoStack;
+        } else {
+            const rawCat = (article.getAttribute('data-category') || '').toLowerCase();
+            const catLabel = categoryLabels[rawCat] || (rawCat ? rawCat.charAt(0).toUpperCase() + rawCat.slice(1) : 'Project');
+            const tags = Array.from(article.querySelectorAll('.tech-tags span'))
+                .map(s => s.textContent.trim())
+                .filter(Boolean);
+            hint = tags[0] ? `${catLabel} · ${tags[0]}` : catLabel;
+            keywords = tags.join(' ');
+        }
+
+        commands.push({
+            label,
+            hint,
+            keywords,
+            action: () => jumpToProject('#' + id),
+        });
+    });
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;',
+        }[ch]));
     }
 
-    function starsToEmoji(count) {
-        return '⭐'.repeat(count);
+    let selectedIndex = 0;
+    let filteredCommands = [...commands];
+
+    function openCmdPalette() {
+        if (!cmdPalette) return;
+        lastFocusedBeforeCmd = document.activeElement;
+        cmdPalette.classList.add('is-open');
+        cmdPalette.setAttribute('aria-hidden', 'false');
+        cmdPalette.removeAttribute('inert');
+        if (cmdInput) {
+            cmdInput.value = '';
+            cmdInput.setAttribute('aria-expanded', 'true');
+            cmdInput.focus();
+        }
+        renderResults('');
+        // Add focus trap
+        cmdPalette._trapHandler = (e) => trapFocus(cmdPalette, e);
+        cmdPalette.addEventListener('keydown', cmdPalette._trapHandler);
     }
 
-    // ── CodeChef — star tier from rating ─────────────────────────────────────
+    function closeCmdPalette(restoreFocus = false) {
+        if (!cmdPalette || !cmdPalette.classList.contains('is-open')) return;
+        cmdPalette.classList.remove('is-open');
+        cmdPalette.setAttribute('aria-hidden', 'true');
+        cmdPalette.setAttribute('inert', '');
+        if (cmdInput) {
+            cmdInput.setAttribute('aria-expanded', 'false');
+            cmdInput.setAttribute('aria-activedescendant', '');
+        }
+        if (cmdPalette._trapHandler) {
+            cmdPalette.removeEventListener('keydown', cmdPalette._trapHandler);
+        }
+        if (restoreFocus && lastFocusedBeforeCmd instanceof HTMLElement) {
+            lastFocusedBeforeCmd.focus();
+        }
+    }
+
+    function renderResults(query) {
+        if (!cmdResults) return;
+        const q = query.toLowerCase().trim();
+        filteredCommands = q
+            ? commands.filter(c =>
+                c.label.toLowerCase().includes(q) ||
+                c.hint.toLowerCase().includes(q) ||
+                (c.keywords && c.keywords.toLowerCase().includes(q))
+            )
+            : [...commands];
+
+        selectedIndex = 0;
+        if (filteredCommands.length === 0) {
+            cmdResults.innerHTML = '<li role="option" aria-disabled="true"><span>No matches</span><span class="cmd-hint">ESC</span></li>';
+            if (cmdInput) cmdInput.setAttribute('aria-activedescendant', '');
+            return;
+        }
+
+        cmdResults.innerHTML = filteredCommands.map((cmd, i) =>
+            `<li role="option" id="cmd-opt-${i}" data-index="${i}" aria-selected="${i === 0}" class="${i === 0 ? 'is-selected' : ''}">
+                <span>${escapeHtml(cmd.label)}</span>
+                <span class="cmd-hint">${escapeHtml(cmd.hint)}</span>
+            </li>`
+        ).join('');
+
+        if (cmdInput) cmdInput.setAttribute('aria-activedescendant', 'cmd-opt-0');
+    }
+
+    function updateSelected() {
+        if (!cmdResults) return;
+        cmdResults.querySelectorAll('li').forEach((li, i) => {
+            const active = i === selectedIndex;
+            li.classList.toggle('is-selected', active);
+            li.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) li.scrollIntoView({ block: 'nearest' });
+        });
+        if (cmdInput) cmdInput.setAttribute('aria-activedescendant', `cmd-opt-${selectedIndex}`);
+    }
+
+    function executeSelected() {
+        if (filteredCommands[selectedIndex]) {
+            const action = filteredCommands[selectedIndex].action;
+            closeCmdPalette(false);
+            action();
+        }
+    }
+
+    if (cmdTrigger) {
+        cmdTrigger.addEventListener('click', openCmdPalette);
+    }
+
+    if (cmdInput) {
+        cmdInput.addEventListener('input', () => renderResults(cmdInput.value));
+
+        cmdInput.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (filteredCommands.length > 0) {
+                    selectedIndex = Math.min(selectedIndex + 1, filteredCommands.length - 1);
+                    updateSelected();
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (filteredCommands.length > 0) {
+                    selectedIndex = Math.max(selectedIndex - 1, 0);
+                    updateSelected();
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                executeSelected();
+            }
+        });
+    }
+
+    if (cmdResults) {
+        cmdResults.addEventListener('click', (e) => {
+            const li = e.target.closest('li[data-index]');
+            if (li) {
+                selectedIndex = parseInt(li.getAttribute('data-index'), 10);
+                executeSelected();
+            }
+        });
+    }
+
+    if (cmdPalette) {
+        cmdPalette.addEventListener('click', (e) => {
+            if (e.target === cmdPalette) closeCmdPalette(true);
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeMobileMenu(true);
+            closeCmdPalette(true);
+            return;
+        }
+
+        const activeTag = document.activeElement?.tagName || '';
+        const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag);
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (cmdPalette && cmdPalette.classList.contains('is-open')) {
+                closeCmdPalette(true);
+            } else {
+                openCmdPalette();
+            }
+        } else if (e.key === '/' && !isTyping) {
+            e.preventDefault();
+            openCmdPalette();
+        }
+    });
+
+    // ── Copy Email ────────────────────────────────────────────────────
+    const copyBtn = document.getElementById('copy-email');
+    if (copyBtn) {
+        const copyLabel = copyBtn.querySelector('.copy-label');
+        let copyTimer = null;
+
+        copyBtn.addEventListener('click', async () => {
+            const email = copyBtn.getAttribute('data-email');
+            try {
+                await navigator.clipboard.writeText(email);
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = email;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+
+            copyBtn.classList.add('copied');
+            if (copyLabel) copyLabel.textContent = 'Copied';
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+                copyBtn.classList.remove('copied');
+                if (copyLabel) copyLabel.textContent = 'Copy';
+            }, 1600);
+        });
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // Real-time Ratings
+    // ══════════════════════════════════════════════════════════════════
+
+    // Single source of truth for fallback ratings
+    const FALLBACK = {
+        codechef:   { rating: 1616, stars: 3 },
+        codeforces: { rating: 1243, rank: 'Pupil', color: '#22c55e' },
+    };
+
+    const CF_RANK_COLORS = {
+        'newbie':                    '#808080',
+        'pupil':                     '#22c55e',
+        'specialist':                '#06b6d4',
+        'expert':                    '#3b82f6',
+        'candidate master':          '#c084fc',
+        'master':                    '#f97316',
+        'international master':      '#f97316',
+        'grandmaster':               '#ef4444',
+        'international grandmaster': '#ef4444',
+        'legendary grandmaster':     '#ef4444',
+    };
+
+    function cfRankColor(rank) {
+        return CF_RANK_COLORS[rank.toLowerCase()] ?? FALLBACK.codeforces.color;
+    }
+
+    function cfRankTitle(rank) {
+        return rank.replace(/\b\w/g, c => c.toUpperCase());
+    }
+
     function getCodechefStars(rating) {
         if      (rating >= 2500) return 7;
         else if (rating >= 2200) return 6;
@@ -127,102 +659,114 @@ document.addEventListener('DOMContentLoaded', () => {
         else                     return 1;
     }
 
-    // ── Codeforces — rank title and official color ────────────────────────────
-    const CF_RANK_COLORS = {
-        'newbie':                    '#808080',
-        'pupil':                     '#008000',
-        'specialist':                '#03A89E',
-        'expert':                    '#0000FF',
-        'candidate master':          '#AA00AA',
-        'master':                    '#FF8C00',
-        'international master':      '#FF8C00',
-        'grandmaster':               '#FF0000',
-        'international grandmaster': '#FF0000',
-        'legendary grandmaster':     '#FF0000',
-    };
-
-    function cfRankColor(rank) {
-        return CF_RANK_COLORS[rank.toLowerCase()] ?? '#e0e0e0';
+    function updateRating(el, newValue) {
+        if (!el) return;
+        const numericValue = Number(newValue);
+        if (!Number.isFinite(numericValue)) return;
+        // Prevent re-animation if the value hasn't changed
+        if (parseInt(el.getAttribute('data-target'), 10) === numericValue) return;
+        el.setAttribute('data-target', numericValue);
+        if (el.dataset.counted === '1' && !prefersReduced) {
+            animateCountUp(el, numericValue, 900);
+        } else {
+            el.textContent = numericValue;
+        }
     }
 
-    function cfRankTitle(rank) {
-        // Capitalise each word: "candidate master" → "Candidate Master"
-        return rank.replace(/\b\w/g, c => c.toUpperCase());
+    async function fetchWithTimeout(url, timeoutMs = 5000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            return await fetch(url, { cache: 'no-store', signal: controller.signal });
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
-    // ── Fetch CodeChef ────────────────────────────────────────────────────────
-    // Tries the primary endpoint first; falls back to an allorigins CORS proxy
-    // if the direct request is blocked (common on GitHub Pages / localhost).
+    function markLoaded(el) {
+        el?.closest('.profile-card')?.classList.add('data-loaded');
+    }
+
+    // ── Fetch CodeChef (primary + allorigins proxy fallback) ──────────
     async function fetchCodechef() {
-        const handle   = 'codev_aryan';
-        const primary  = `https://codechef-api.vercel.app/${handle}`;
-        const proxied  = `https://api.allorigins.win/raw?url=${encodeURIComponent(primary)}`;
+        const handle  = 'codev_aryan';
+        const primary = `https://codechef-api.vercel.app/${handle}`;
+        const proxied = `https://api.allorigins.win/raw?url=${encodeURIComponent(primary)}`;
+        const ratingEl = document.getElementById('codechef-rating');
 
         for (const url of [primary, proxied]) {
             try {
-                const res = await fetch(url, { cache: 'no-store' });
+                const res = await fetchWithTimeout(url, 5000);
                 if (!res.ok) continue;
 
                 const data = await res.json();
-
-                // API field names vary by version — check all known keys
                 const rating =
-                    data.currentRating  ??
-                    data.highestRating  ??
-                    data.rating         ??
+                    data.highestRating ??
+                    data.currentRating ??
+                    data.rating ??
                     null;
 
-                if (!rating) continue;                  // empty response, try next
+                if (!rating) continue;
 
-                const stars = getCodechefStars(rating);
+                const stars = getCodechefStars(Number(rating));
+                updateRating(ratingEl, rating);
 
-                updateRating(document.getElementById('codechef-rating'), rating);
-                document.getElementById('codechef-stars').textContent = starsToEmoji(stars);
+                const starsEl = document.getElementById('codechef-stars');
+                if (starsEl) starsEl.textContent = `${stars}-Star`;
 
-                console.log(`CodeChef live: ${rating} (${stars}★) via ${url}`);
-                return;                                  // success — stop trying
-
-            } catch (err) {
-                console.warn(`CodeChef endpoint failed (${url}):`, err.message);
+                markLoaded(ratingEl);
+                return;
+            } catch {
+                // Try next endpoint
             }
         }
 
-        // Both endpoints failed — hardcoded HTML values stay visible
-        console.warn('CodeChef: all endpoints failed, showing fallback.');
+        markLoaded(ratingEl);
     }
 
-    // ── Fetch Codeforces ──────────────────────────────────────────────────────
-    // Official Codeforces API supports CORS natively — no proxy needed.
+    // ── Fetch Codeforces ──────────────────────────────────────────────
     async function fetchCodeforces() {
+        const ratingEl = document.getElementById('codeforces-rating');
         try {
-            const res = await fetch(
+            const res = await fetchWithTimeout(
                 'https://codeforces.com/api/user.info?handles=codev-aryan',
-                { cache: 'no-store' }
+                5000
             );
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
             const data = await res.json();
-            if (data.status !== 'OK') throw new Error('Codeforces API returned non-OK status');
+            if (data.status !== 'OK') throw new Error('Non-OK status');
 
             const user   = data.result[0];
             const rating = user.maxRating ?? FALLBACK.codeforces.rating;
             const rank   = user.maxRank   ?? FALLBACK.codeforces.rank;
 
-            updateRating(document.getElementById('codeforces-rating'), rating);
+            updateRating(ratingEl, rating);
 
-            const rankEl   = document.getElementById('codeforces-rank');
-            rankEl.textContent = cfRankTitle(rank);
-            rankEl.style.color = cfRankColor(rank);
+            const rankEl = document.getElementById('codeforces-rank');
+            const dot = document.getElementById('codeforces-dot');
+            if (dot) dot.style.backgroundColor = cfRankColor(rank);
 
-            console.log(`Codeforces live: ${rating} — ${rank}`);
-
-        } catch (err) {
-            console.warn('Codeforces fetch failed, showing fallback.', err.message);
+            if (rankEl) {
+                rankEl.textContent = '';
+                if (dot) rankEl.appendChild(dot);
+                rankEl.appendChild(document.createTextNode(' ' + cfRankTitle(rank)));
+            }
+        } catch {
+            // Fallback values stay visible
+        } finally {
+            markLoaded(ratingEl);
         }
     }
 
-    // Fire both in parallel — neither blocks the other or the page
+    // Initialize static profile cards as loaded
+    document.querySelectorAll('.profile-card').forEach(card => {
+        const ratingEl = card.querySelector('.rating-number');
+        if (!ratingEl || !ratingEl.id) {
+            card.classList.add('data-loaded');
+        }
+    });
+
     fetchCodechef();
     fetchCodeforces();
-
 });
