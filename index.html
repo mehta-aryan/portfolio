@@ -389,13 +389,14 @@
                             <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
                     </h3>
-                    <div class="tech-tags"><span>Bash</span><span>Ncat</span><span>Networking</span></div>
+                    <div class="tech-tags"><span>C++17</span><span>POSIX Sockets</span><span>Multithreading</span></div>
                 </div>
-                <p class="compact-summary">Architected a Zero-Dependency chat tool using Ncat in Broker Mode.</p>
+                <p class="compact-summary">Built a multi-client terminal chat server and client from scratch over <strong>TCP</strong>.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Enabled low-latency message relay on local networks without external libraries.</li>
+                        <li>Designed a <strong>length-prefixed binary protocol</strong> with bounds-checked framing and sanitization against terminal escape injection.</li>
+                        <li>Engineered a thread-per-client server with snapshot broadcasting, <strong>send timeouts</strong> for stalled readers, and graceful shutdown.</li>
                     </ul>
                 </details>
             </article>
