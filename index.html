@@ -223,16 +223,16 @@
                         </div>
                         <h3 class="featured-title">Redis Server Engine</h3>
                         <ul class="bullet-list">
-                            <li>Engineered a multi-threaded server implementing the <strong>RESP protocol</strong> from scratch.</li>
-                            <li>Built a thread-per-client concurrency model utilizing <strong>fine-grained locking</strong>.</li>
-                            <li>Implemented robust asynchronous Master-Replica distributed synchronization.</li>
+                            <li>Engineered a multi-threaded server with <strong>35+ commands</strong> and a from-scratch <strong>RESP</strong> parser.</li>
+                            <li>Built a thread-per-client model using <strong>per-subsystem locks</strong> and condition variables for blocking commands.</li>
+                            <li>Implemented asynchronous Master-Replica replication with offset acknowledgments and <strong>WAIT</strong>.</li>
                         </ul>
                     </div>
 
                     <div class="featured-aside">
-                        <div class="flow-diagram" aria-label="Architecture flow: RESP to thread-per-client to fine-grained locking to master/replica">
+                        <div class="flow-diagram" aria-label="Architecture flow: RESP to thread-per-client to per-subsystem locks to master/replica">
                             <span class="flow-label">architecture</span>
-                            <svg class="flow-svg flow-svg--redis" viewBox="0 0 430 132" role="img" aria-label="RESP to thread-per-client to fine-grained locking to master/replica">
+                            <svg class="flow-svg flow-svg--redis" viewBox="0 0 430 132" role="img" aria-label="RESP to thread-per-client to per-subsystem locks to master/replica">
                                 <rect x="1" y="8" width="176" height="36" class="flow-box"/>
                                 <text x="89" y="30" text-anchor="middle" class="flow-text">RESP protocol</text>
                                 <line x1="177" y1="26" x2="227" y2="26" class="flow-line"/>
@@ -244,7 +244,7 @@
                                 <polygon points="85,82 89,88 93,82" class="flow-arrowhead"/>
 
                                 <rect x="1" y="88" width="176" height="36" class="flow-box"/>
-                                <text x="89" y="110" text-anchor="middle" class="flow-text">fine-grained locking</text>
+                                <text x="89" y="110" text-anchor="middle" class="flow-text">per-subsystem locks</text>
                                 <line x1="177" y1="106" x2="227" y2="106" class="flow-line"/>
                                 <polygon points="227,102 235,106 227,110" class="flow-arrowhead"/>
                                 <rect x="236" y="88" width="193" height="36" class="flow-box flow-box--accent"/>
