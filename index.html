@@ -268,9 +268,9 @@
                     </div>
                     <h3 class="featured-title">SQLite Database Engine</h3>
                     <ul class="bullet-list">
-                        <li>Built a from-scratch SQLite-compatible database engine without external libraries.</li>
-                        <li>Reverse-engineered the SQLite binary file format for recursive <strong>B-Tree traversal</strong>.</li>
-                        <li>Implemented query optimization (Index Scans vs Full Scans), reducing lookup latency to milliseconds.</li>
+                        <li>Built a from-scratch, read-only query engine for the SQLite file format without external libraries.</li>
+                        <li>Parsed pages, varints, and records to power recursive <strong>B-Tree traversal</strong>.</li>
+                        <li>Implemented an <strong>index scan</strong> with rowid lookups to bypass full table scans on a supported index.</li>
                     </ul>
                     <div class="featured-footer">
                         <svg class="flow-svg" viewBox="0 0 430 40" role="img" aria-label="binary format to B-Tree traversal to index scan">
