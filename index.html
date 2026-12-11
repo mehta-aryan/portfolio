@@ -302,9 +302,9 @@
                     </div>
                     <h3 class="featured-title">Git Implementation</h3>
                     <ul class="bullet-list">
-                        <li>Engineered a fully functional version control system implementing manual binary packfile parsing.</li>
-                        <li>Developed a content-addressable storage system utilizing SHA-1 hashing.</li>
-                        <li>Built core plumbing commands and delta-compression resolution algorithms.</li>
+                        <li>Built a from-scratch Git client that clones over <strong>Smart HTTP</strong> with manual packfile parsing.</li>
+                        <li>Developed a content-addressable object store utilizing SHA-1 hashing and zlib compression.</li>
+                        <li>Implemented core plumbing commands, <strong>delta resolution</strong>, and recursive working-tree checkout.</li>
                     </ul>
                     <div class="featured-footer">
                         <svg class="flow-svg" viewBox="0 0 430 40" role="img" aria-label="SHA-1 hashing to content-addressable store to delta resolution">
@@ -313,7 +313,7 @@
                             <line x1="117" y1="20" x2="137" y2="20" class="flow-line"/>
                             <polygon points="137,16 144,20 137,24" class="flow-arrowhead"/>
                             <rect x="145" y="4" width="136" height="32" class="flow-box"/>
-                            <text x="213" y="24" text-anchor="middle" class="flow-text">packfile store</text>
+                            <text x="213" y="24" text-anchor="middle" class="flow-text">object store</text>
                             <line x1="281" y1="20" x2="301" y2="20" class="flow-line"/>
                             <polygon points="301,16 308,20 301,24" class="flow-arrowhead"/>
                             <rect x="309" y="4" width="120" height="32" class="flow-box flow-box--accent"/>
@@ -326,7 +326,6 @@
                     </div>
                 </div>
             </article>
-        </div>
 
         <!-- Filter tabs for remaining 14 projects -->
         <div class="filter-bar reveal" role="tablist" aria-label="Project categories">
