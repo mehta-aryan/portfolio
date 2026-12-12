@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showAllBtn.setAttribute('aria-expanded', allProjectsShown ? 'true' : 'false');
         const label = showAllBtn.querySelector('.toggle-projects-label');
         if (label) {
-            label.textContent = allProjectsShown ? 'Show fewer projects' : 'Show all 14 projects';
+            label.textContent = allProjectsShown ? 'Show fewer projects' : 'Show all 15 projects';
         }
     }
 
