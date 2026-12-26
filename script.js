@@ -375,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── Auto-generate project commands from DOM ───────────────────────
     const categoryLabels = {
+        systems: 'Systems',
         algorithms: 'Algorithms',
         apps: 'Apps',
         ml: 'ML',

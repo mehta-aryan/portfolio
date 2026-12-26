@@ -39,7 +39,7 @@
 
 ### Content Sections
 - **Hero** — Software Engineer positioning, large serif name with italic emphasis, typing effect, stat tiles, and CTA buttons with arrow micro-interactions
-- **Work** — 3 featured bento cards (Redis, SQLite, Git) with flow strips, plus 14 compact filterable cards (6 shown by default with a `"Show all 14 projects"` toggle) with `<details>` expand
+- **Work** — 3 featured bento cards (Redis, Campus Lost & Found, TermiChat) with flow strips, plus 15 compact filterable cards (6 shown by default with a `"Show all 15 projects"` toggle) with `<details>` expand
 - **Experience** — reverse-chronological vertical timeline with leadership, internship, and education entries
 - **Wins** — tiered hierarchy: 1st-place cards accented, 2nd/3rd medium, smaller entries as quiet dashed rows
 - **Profiles** — LeetCode, CodeChef, Codeforces, HackerRank with large mono rating numbers and shimmer loading state

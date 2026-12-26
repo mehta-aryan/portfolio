@@ -223,16 +223,16 @@
                         </div>
                         <h3 class="featured-title">Redis Server Engine</h3>
                         <ul class="bullet-list">
-                            <li>Engineered a multi-threaded server with <strong>35+ commands</strong> and a from-scratch <strong>RESP</strong> parser.</li>
-                            <li>Built a thread-per-client model using <strong>per-subsystem locks</strong> and condition variables for blocking commands.</li>
-                            <li>Implemented asynchronous Master-Replica replication with offset acknowledgments and <strong>WAIT</strong>.</li>
+                            <li>Built a multithreaded in-memory store with <strong>46 commands</strong> and a hand-written <strong>RESP</strong> parser that works with <code>redis-cli</code>.</li>
+                            <li>Added <strong>AOF persistence</strong> with crash recovery, and <strong>MULTI/EXEC</strong> transactions with <strong>WATCH</strong> optimistic locking.</li>
+                            <li>Implemented primary-replica replication with <strong>WAIT</strong>, plus blocking commands on condition variables instead of polling.</li>
                         </ul>
                     </div>
 
                     <div class="featured-aside">
-                        <div class="flow-diagram" aria-label="Architecture flow: RESP to thread-per-client to per-subsystem locks to master/replica">
+                        <div class="flow-diagram" aria-label="Architecture flow: RESP to thread-per-client to per-subsystem locks to AOF and replicas">
                             <span class="flow-label">architecture</span>
-                            <svg class="flow-svg flow-svg--redis" viewBox="0 0 430 132" role="img" aria-label="RESP to thread-per-client to per-subsystem locks to master/replica">
+                            <svg class="flow-svg flow-svg--redis" viewBox="0 0 430 132" role="img" aria-label="RESP to thread-per-client to per-subsystem locks to AOF and replicas">
                                 <rect x="1" y="8" width="176" height="36" class="flow-box"/>
                                 <text x="89" y="30" text-anchor="middle" class="flow-text">RESP protocol</text>
                                 <line x1="177" y1="26" x2="227" y2="26" class="flow-line"/>
@@ -248,7 +248,7 @@
                                 <line x1="177" y1="106" x2="227" y2="106" class="flow-line"/>
                                 <polygon points="227,102 235,106 227,110" class="flow-arrowhead"/>
                                 <rect x="236" y="88" width="193" height="36" class="flow-box flow-box--accent"/>
-                                <text x="332" y="110" text-anchor="middle" class="flow-text flow-text--accent">master / replica</text>
+                                <text x="332" y="110" text-anchor="middle" class="flow-text flow-text--accent">AOF + replicas</text>
                             </svg>
                         </div>
                         <a href="https://github.com/mehta-aryan/redis-server-implementation" target="_blank" rel="noopener noreferrer" class="project-github-link">
@@ -259,33 +259,33 @@
                 </div>
             </article>
 
-            <!-- SQLite Database Engine -->
-            <article id="proj-sqlite" class="featured-card reveal">
+            <!-- Campus Lost & Found -->
+            <article id="proj-lostfound" class="featured-card reveal">
                 <div class="featured-body">
                     <div class="featured-meta">
                         <span class="featured-index">02</span>
-                        <span class="mono-stack">C++23 &bull; B-Trees &bull; Binary Parsing</span>
+                        <span class="mono-stack">Python &bull; Django &bull; Google OAuth</span>
                     </div>
-                    <h3 class="featured-title">SQLite Database Engine</h3>
+                    <h3 class="featured-title">Campus Lost &amp; Found</h3>
                     <ul class="bullet-list">
-                        <li>Built a from-scratch, read-only query engine for the SQLite file format without external libraries.</li>
-                        <li>Parsed pages, varints, and records to power recursive <strong>B-Tree traversal</strong>.</li>
-                        <li>Implemented an <strong>index scan</strong> with rowid lookups to bypass full table scans on a supported index.</li>
+                        <li>Built a full-stack Django platform with <strong>Google OAuth</strong> sign-in, restricted server-side to an allowed email domain.</li>
+                        <li>Designed a <strong>match-scoring algorithm</strong> using category, date proximity, and keyword overlap to suggest item pairs.</li>
+                        <li>Added private one-to-one chat with unread counts and rate limiting, backed by <strong>110 automated tests</strong>.</li>
                     </ul>
                     <div class="featured-footer">
-                        <svg class="flow-svg" viewBox="0 0 430 40" role="img" aria-label="binary format to B-Tree traversal to index scan">
-                            <rect x="1" y="4" width="124" height="32" class="flow-box"/>
-                            <text x="63" y="24" text-anchor="middle" class="flow-text">binary format</text>
-                            <line x1="125" y1="20" x2="145" y2="20" class="flow-line"/>
-                            <polygon points="145,16 152,20 145,24" class="flow-arrowhead"/>
-                            <rect x="153" y="4" width="130" height="32" class="flow-box"/>
-                            <text x="218" y="24" text-anchor="middle" class="flow-text">B-Tree traversal</text>
-                            <line x1="283" y1="20" x2="303" y2="20" class="flow-line"/>
-                            <polygon points="303,16 310,20 303,24" class="flow-arrowhead"/>
-                            <rect x="311" y="4" width="118" height="32" class="flow-box flow-box--accent"/>
-                            <text x="370" y="24" text-anchor="middle" class="flow-text flow-text--accent">index scan</text>
+                        <svg class="flow-svg" viewBox="0 0 430 40" role="img" aria-label="item report to match scoring to private chat">
+                            <rect x="1" y="4" width="120" height="32" class="flow-box"/>
+                            <text x="61" y="24" text-anchor="middle" class="flow-text">item report</text>
+                            <line x1="121" y1="20" x2="141" y2="20" class="flow-line"/>
+                            <polygon points="141,16 148,20 141,24" class="flow-arrowhead"/>
+                            <rect x="149" y="4" width="132" height="32" class="flow-box"/>
+                            <text x="215" y="24" text-anchor="middle" class="flow-text">match scoring</text>
+                            <line x1="281" y1="20" x2="301" y2="20" class="flow-line"/>
+                            <polygon points="301,16 308,20 301,24" class="flow-arrowhead"/>
+                            <rect x="309" y="4" width="120" height="32" class="flow-box flow-box--accent"/>
+                            <text x="369" y="24" text-anchor="middle" class="flow-text flow-text--accent">private chat</text>
                         </svg>
-                        <a href="https://github.com/mehta-aryan/sqlite-implementation" target="_blank" rel="noopener noreferrer" class="project-github-link">
+                        <a href="https://github.com/mehta-aryan/lost-and-found" target="_blank" rel="noopener noreferrer" class="project-github-link">
                             <span>View on GitHub</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
@@ -293,33 +293,33 @@
                 </div>
             </article>
 
-            <!-- Git Implementation -->
-            <article id="proj-git" class="featured-card reveal">
+            <!-- TermiChat -->
+            <article id="proj-termichat" class="featured-card reveal">
                 <div class="featured-body">
                     <div class="featured-meta">
                         <span class="featured-index">03</span>
-                        <span class="mono-stack">C++23 &bull; SHA-1 &bull; Zlib Compression</span>
+                        <span class="mono-stack">C++17 &bull; POSIX Sockets &bull; Multithreading</span>
                     </div>
-                    <h3 class="featured-title">Git Implementation</h3>
+                    <h3 class="featured-title">TermiChat</h3>
                     <ul class="bullet-list">
-                        <li>Built a from-scratch Git client that clones over <strong>Smart HTTP</strong> with manual packfile parsing.</li>
-                        <li>Developed a content-addressable object store utilizing SHA-1 hashing and zlib compression.</li>
-                        <li>Implemented core plumbing commands, <strong>delta resolution</strong>, and recursive working-tree checkout.</li>
+                        <li>Built a multi-client chat server and terminal client over <strong>TCP</strong> with a length-prefixed <strong>binary protocol</strong>.</li>
+                        <li>Engineered a thread-per-client server with <strong>snapshot broadcasting</strong>, send timeouts, and graceful shutdown.</li>
+                        <li>Wrote a raw-mode line editor with history and UTF-8 support, and blocked terminal escape injection.</li>
                     </ul>
                     <div class="featured-footer">
-                        <svg class="flow-svg" viewBox="0 0 430 40" role="img" aria-label="SHA-1 hashing to content-addressable store to delta resolution">
-                            <rect x="1" y="4" width="116" height="32" class="flow-box"/>
-                            <text x="59" y="24" text-anchor="middle" class="flow-text">SHA-1 hashing</text>
-                            <line x1="117" y1="20" x2="137" y2="20" class="flow-line"/>
-                            <polygon points="137,16 144,20 137,24" class="flow-arrowhead"/>
-                            <rect x="145" y="4" width="136" height="32" class="flow-box"/>
-                            <text x="213" y="24" text-anchor="middle" class="flow-text">object store</text>
+                        <svg class="flow-svg" viewBox="0 0 430 40" role="img" aria-label="binary frames to thread per client to broadcast">
+                            <rect x="1" y="4" width="120" height="32" class="flow-box"/>
+                            <text x="61" y="24" text-anchor="middle" class="flow-text">binary frames</text>
+                            <line x1="121" y1="20" x2="141" y2="20" class="flow-line"/>
+                            <polygon points="141,16 148,20 141,24" class="flow-arrowhead"/>
+                            <rect x="149" y="4" width="132" height="32" class="flow-box"/>
+                            <text x="215" y="24" text-anchor="middle" class="flow-text">thread per client</text>
                             <line x1="281" y1="20" x2="301" y2="20" class="flow-line"/>
                             <polygon points="301,16 308,20 301,24" class="flow-arrowhead"/>
                             <rect x="309" y="4" width="120" height="32" class="flow-box flow-box--accent"/>
-                            <text x="369" y="24" text-anchor="middle" class="flow-text flow-text--accent">delta resolve</text>
+                            <text x="369" y="24" text-anchor="middle" class="flow-text flow-text--accent">broadcast</text>
                         </svg>
-                        <a href="https://github.com/mehta-aryan/git-implementation" target="_blank" rel="noopener noreferrer" class="project-github-link">
+                        <a href="https://github.com/mehta-aryan/TermiChat" target="_blank" rel="noopener noreferrer" class="project-github-link">
                             <span>View on GitHub</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
@@ -328,10 +328,11 @@
             </article>
         </div>
 
-        <!-- Filter tabs for remaining 14 projects -->
+        <!-- Filter tabs for remaining 15 projects -->
         <div class="filter-bar reveal" role="tablist" aria-label="Project categories">
-            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">14</span></button>
-            <button type="button" class="filter-btn" data-filter="algorithms" role="tab" aria-selected="false">Algorithms <span class="filter-count">3</span></button>
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">15</span></button>
+            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems <span class="filter-count">2</span></button>
+            <button type="button" class="filter-btn" data-filter="algorithms" role="tab" aria-selected="false">Algorithms <span class="filter-count">2</span></button>
             <button type="button" class="filter-btn" data-filter="apps" role="tab" aria-selected="false">Apps <span class="filter-count">5</span></button>
             <button type="button" class="filter-btn" data-filter="ml" role="tab" aria-selected="false">ML <span class="filter-count">3</span></button>
             <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI <span class="filter-count">3</span></button>
@@ -339,6 +340,47 @@
 
         <!-- Compact project cards -->
         <div id="project-grid" class="compact-grid">
+
+            <!-- ── Systems ── -->
+            <article id="proj-sqlite" class="compact-card reveal" data-category="systems" data-default-visible>
+                <div class="compact-header">
+                    <h3>
+                        <a href="https://github.com/mehta-aryan/sqlite-implementation" target="_blank" rel="noopener noreferrer">
+                            <span>SQLite Database Engine</span>
+                            <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                        </a>
+                    </h3>
+                    <div class="tech-tags"><span>C++23</span><span>B-Trees</span><span>Binary Parsing</span></div>
+                </div>
+                <p class="compact-summary">Built a from-scratch, read-only query engine for the SQLite file format without external libraries.</p>
+                <details>
+                    <summary>More details</summary>
+                    <ul class="bullet-list">
+                        <li>Parsed pages, varints, and records to power recursive <strong>B-Tree traversal</strong>.</li>
+                        <li>Implemented an <strong>index scan</strong> with rowid lookups to bypass full table scans on a supported index.</li>
+                    </ul>
+                </details>
+            </article>
+
+            <article id="proj-git" class="compact-card reveal" data-category="systems" data-default-visible>
+                <div class="compact-header">
+                    <h3>
+                        <a href="https://github.com/mehta-aryan/git-implementation" target="_blank" rel="noopener noreferrer">
+                            <span>Git Implementation</span>
+                            <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                        </a>
+                    </h3>
+                    <div class="tech-tags"><span>C++23</span><span>SHA-1</span><span>Zlib</span></div>
+                </div>
+                <p class="compact-summary">Built a from-scratch Git client that clones over <strong>Smart HTTP</strong> with manual packfile parsing.</p>
+                <details>
+                    <summary>More details</summary>
+                    <ul class="bullet-list">
+                        <li>Developed a content-addressable object store utilizing SHA-1 hashing and zlib compression.</li>
+                        <li>Implemented core plumbing commands, <strong>delta resolution</strong>, and recursive working-tree checkout.</li>
+                    </ul>
+                </details>
+            </article>
 
             <!-- ── Algorithms ── -->
             <article id="proj-textengine" class="compact-card reveal" data-category="algorithms" data-default-visible>
@@ -361,7 +403,7 @@
                 </details>
             </article>
 
-            <article id="proj-algobench" class="compact-card reveal" data-category="algorithms" data-default-visible>
+            <article id="proj-algobench" class="compact-card reveal" data-category="algorithms">
                 <div class="compact-header">
                     <h3>
                         <a href="https://github.com/mehta-aryan/algo-benchmark" target="_blank" rel="noopener noreferrer">
@@ -381,47 +423,7 @@
                 </details>
             </article>
 
-            <article id="proj-termichat" class="compact-card reveal" data-category="algorithms">
-                <div class="compact-header">
-                    <h3>
-                        <a href="https://github.com/mehta-aryan/TermiChat" target="_blank" rel="noopener noreferrer">
-                            <span>TermiChat</span>
-                            <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                        </a>
-                    </h3>
-                    <div class="tech-tags"><span>C++17</span><span>POSIX Sockets</span><span>Multithreading</span></div>
-                </div>
-                <p class="compact-summary">Built a multi-client terminal chat server and client from scratch over <strong>TCP</strong>.</p>
-                <details>
-                    <summary>More details</summary>
-                    <ul class="bullet-list">
-                        <li>Designed a <strong>length-prefixed binary protocol</strong> with bounds-checked framing and sanitization against terminal escape injection.</li>
-                        <li>Engineered a thread-per-client server with snapshot broadcasting, <strong>send timeouts</strong> for stalled readers, and graceful shutdown.</li>
-                    </ul>
-                </details>
-            </article>
-
             <!-- ── Apps ── -->
-            <article id="proj-lostfound" class="compact-card reveal" data-category="apps">
-                <div class="compact-header">
-                    <h3>
-                        <a href="https://github.com/mehta-aryan/lost-and-found" target="_blank" rel="noopener noreferrer">
-                            <span>Campus Lost &amp; Found</span>
-                            <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                        </a>
-                    </h3>
-                    <div class="tech-tags"><span>Python</span><span>Django</span><span>OAuth 2.0</span><span>JavaScript</span></div>
-                </div>
-                <p class="compact-summary">Built a full-stack lost-and-found platform with domain-restricted <strong>Google OAuth</strong> and private in-app chat.</p>
-                <details>
-                    <summary>More details</summary>
-                    <ul class="bullet-list">
-                        <li>Designed a <strong>match-scoring algorithm</strong> using category, date proximity, and keyword overlap to suggest likely item pairs.</li>
-                        <li>Enforced server-side access control and chat rate limiting, and wrote <strong>110 automated tests</strong> for auth, permissions, chat, and matching.</li>
-                    </ul>
-                </details>
-            </article>
-
             <article id="proj-auroradash" class="compact-card reveal" data-category="apps">
                 <div class="compact-header">
                     <h3>
@@ -605,7 +607,7 @@
                 </details>
             </article>
 
-            <article id="proj-retrostream" class="compact-card reveal" data-category="ai" data-default-visible>
+            <article id="proj-retrostream" class="compact-card reveal" data-category="ai">
                 <div class="compact-header">
                     <h3>
                         <a href="https://github.com/mehta-aryan/RetroStream2000" target="_blank" rel="noopener noreferrer">
