@@ -43,7 +43,7 @@
 - **Experience** — reverse-chronological vertical timeline with leadership, internship, and education entries
 - **Wins** — tiered hierarchy: 1st-place cards accented, 2nd/3rd medium, smaller entries as quiet dashed rows
 - **Profiles** — LeetCode, CodeChef, Codeforces, HackerRank with large mono rating numbers and shimmer loading state
-- **Skills** — three groups (Languages, Data & ML, Systems & Tools) as mono tags
+- **Skills** — four groups (Languages, Core, Frameworks & Libraries, Tools & Systems) as mono tags
 - **Contact** — serif headline, email with copy-to-clipboard, inline SVG social icons
 
 ### Live Data
@@ -135,18 +135,6 @@ const FALLBACK = {
 | ≥ 1280px | Section rail, 3-column project grid, full statusline |
 | 768px – 1279px | 2-column grids, rail hidden |
 | < 768px | Single column, mobile menu, stacked CTAs |
-
----
-
-## Roadmap
-
-- [x] **Dark / light mode toggle** — CSS variable swap with theme persistence
-- [x] **Project filter tabs** — click a category to filter the projects grid
-- [x] **Command palette** — Ctrl+K / slash to jump to sections or projects
-- [ ] **GitHub API integration** — auto-fetch pinned repos and inject project cards without touching HTML
-- [ ] **LeetCode live stats** — problem count and contest rating via LeetCode public GraphQL API
-- [ ] **Codeforces contest history chart** — mini rating graph rendered on a `<canvas>` inside the profile card
-- [ ] **CI/CD auto-deploy** — GitHub Actions workflow to deploy to GitHub Pages on every push to `main`
 
 ---
 
