@@ -6,7 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ── Boot Overlay (once per session, skippable, 500ms) ───────────────
+    // ── Boot Overlay (once per session, skippable, 700ms) ───────────────
     const bootOverlay = document.getElementById('boot-overlay');
     const alreadyBooted = Boolean(sessionStorage.getItem('booted'));
     let typingDelay = 150;
@@ -29,8 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
             bootOverlay.remove();
         } else {
             sessionStorage.setItem('booted', '1');
-            typingDelay = 650;
-            bootTimer = setTimeout(dismissBoot, 500);
+            typingDelay = 850;
+            bootTimer = setTimeout(dismissBoot, 700);
             bootOverlay.addEventListener('click', dismissBoot);
             document.addEventListener('keydown', handleBootKey);
         }
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showAllBtn.setAttribute('aria-expanded', allProjectsShown ? 'true' : 'false');
         const label = showAllBtn.querySelector('.toggle-projects-label');
         if (label) {
-            label.textContent = allProjectsShown ? 'Show fewer projects' : 'Show all 15 projects';
+            label.textContent = allProjectsShown ? 'Show fewer projects' : 'Show all 17 projects';
         }
     }
 

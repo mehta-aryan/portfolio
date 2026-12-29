@@ -164,7 +164,7 @@
                 <span id="typing-target"></span><span class="cursor-block" aria-hidden="true"></span>
             </p>
             <p class="hero-statement reveal">
-                I build reliable software from first principles &mdash; from C++ storage engines and network protocols to data pipelines and full-stack applications.
+                I build software from the ground up: C++ storage engines and network protocols, data pipelines and full-stack web apps.
             </p>
 
             <div class="hero-bottom reveal">
@@ -269,7 +269,7 @@
                     <h3 class="featured-title">TermiChat</h3>
                     <ul class="bullet-list">
                         <li>Built a multi-client chat server and terminal client over <strong>TCP</strong> with a length-prefixed <strong>binary protocol</strong>.</li>
-                        <li>Engineered a thread-per-client server with <strong>snapshot broadcasting</strong>, send timeouts, and graceful shutdown.</li>
+                        <li>Designed the server around one thread per client, with <strong>snapshot broadcasting</strong>, send timeouts and graceful shutdown.</li>
                         <li>Wrote a raw-mode line editor with history and UTF-8 support, and blocked terminal escape injection.</li>
                     </ul>
                     <div class="featured-footer">
@@ -302,9 +302,9 @@
                     </div>
                     <h3 class="featured-title">Campus Lost &amp; Found</h3>
                     <ul class="bullet-list">
-                        <li>Built a full-stack Django platform with <strong>Google OAuth</strong> sign-in, restricted server-side to an allowed email domain.</li>
-                        <li>Designed a <strong>match-scoring algorithm</strong> using category, date proximity, and keyword overlap to suggest item pairs.</li>
-                        <li>Added private one-to-one chat with unread counts and rate limiting, backed by <strong>110 automated tests</strong>.</li>
+                        <li>Built a full-stack Django app with <strong>Google OAuth</strong> sign-in, restricted server-side to an allowed email domain.</li>
+                        <li>Suggested likely matches with a <strong>scoring algorithm</strong> based on category, date closeness and shared keywords.</li>
+                        <li>Added private one-to-one chat with unread counts and rate limiting, plus <strong>110 automated tests</strong>.</li>
                     </ul>
                     <div class="featured-footer">
                         <svg class="flow-svg" viewBox="0 0 430 40" role="img" aria-label="item report to match scoring to private chat">
@@ -328,14 +328,14 @@
             </article>
         </div>
 
-        <!-- Filter tabs for remaining 15 projects -->
+        <!-- Filter tabs for remaining 17 projects -->
         <div class="filter-bar reveal" role="tablist" aria-label="Project categories">
-            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">15</span></button>
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count">17</span></button>
             <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems <span class="filter-count">2</span></button>
-            <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI <span class="filter-count">3</span></button>
+            <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI <span class="filter-count">2</span></button>
             <button type="button" class="filter-btn" data-filter="ml" role="tab" aria-selected="false">ML <span class="filter-count">3</span></button>
             <button type="button" class="filter-btn" data-filter="algorithms" role="tab" aria-selected="false">Algorithms <span class="filter-count">2</span></button>
-            <button type="button" class="filter-btn" data-filter="apps" role="tab" aria-selected="false">Apps <span class="filter-count">5</span></button>
+            <button type="button" class="filter-btn" data-filter="apps" role="tab" aria-selected="false">Apps <span class="filter-count">8</span></button>
         </div>
 
         <!-- Compact project cards -->
@@ -351,12 +351,12 @@
                     </h3>
                     <div class="tech-tags"><span>C++23</span><span>B-Trees</span><span>Binary Parsing</span></div>
                 </div>
-                <p class="compact-summary">Built a from-scratch, read-only query engine for the SQLite file format without external libraries.</p>
+                <p class="compact-summary">A read-only query engine that reads SQLite database files directly, with no external libraries.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Parsed pages, varints, and records to power recursive <strong>B-Tree traversal</strong>.</li>
-                        <li>Implemented an <strong>index scan</strong> with rowid lookups to bypass full table scans on a supported index.</li>
+                        <li>Parsed pages, varints and records, and traversed <strong>B-Trees</strong> recursively.</li>
+                        <li>Added an <strong>index scan</strong> so queries on a supported index avoid reading the whole table.</li>
                     </ul>
                 </details>
             </article>
@@ -371,12 +371,12 @@
                     </h3>
                     <div class="tech-tags"><span>C++23</span><span>SHA-1</span><span>Zlib</span></div>
                 </div>
-                <p class="compact-summary">Built a from-scratch Git client that clones over <strong>Smart HTTP</strong> with manual packfile parsing.</p>
+                <p class="compact-summary">A Git implementation written from scratch that can clone repositories over <strong>Smart HTTP</strong>.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Developed a content-addressable object store utilizing SHA-1 hashing and zlib compression.</li>
-                        <li>Implemented core plumbing commands, <strong>delta resolution</strong>, and recursive working-tree checkout.</li>
+                        <li>Stored objects by their SHA-1 hash, compressed with zlib.</li>
+                        <li>Wrote the core plumbing commands, packfile parsing, <strong>delta resolution</strong> and checkout.</li>
                     </ul>
                 </details>
             </article>
@@ -389,14 +389,15 @@
                             <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
                     </h3>
-                    <div class="tech-tags"><span>Node.js</span><span>Llama 3</span><span>axe-core</span></div>
+                    <div class="tech-tags"><span>Node.js</span><span>gpt-oss-20b</span><span>axe-core</span></div>
                 </div>
-                <p class="compact-summary">Developed an open-source CLI that generates <strong>AI fixes</strong> for web accessibility violations.</p>
+                <p class="compact-summary">A command-line tool that finds accessibility problems on web pages and suggests <strong>AI fixes</strong> as before/after diffs.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Audited HTML files and URLs using <strong>axe-core</strong> on jsdom, without a real browser.</li>
-                        <li>Ran concurrent <strong>Llama 3.1 (8B)</strong> requests via Groq and shipped a CI-gating GitHub Action.</li>
+                        <li>Checked HTML files and URLs with <strong>axe-core</strong> on jsdom, without a real browser.</li>
+                        <li>Sent failing elements to <strong>gpt-oss-20b</strong> through Groq in parallel, and added a GitHub Action that fails builds with violations.</li>
+                        <li>Built for <a href="https://fossunited.org/hack/fosshack26/p/eki4h6pijq" target="_blank" rel="noopener noreferrer">FOSS Hack 2026</a> (<a href="https://youtu.be/4YKAK17czUE" target="_blank" rel="noopener noreferrer">demo video</a>).</li>
                     </ul>
                 </details>
             </article>
@@ -411,13 +412,13 @@
                     </h3>
                     <div class="tech-tags"><span>Python</span><span>Streamlit</span><span>PCA/K-Means</span><span>scikit-learn</span></div>
                 </div>
-                <p class="compact-summary">Reproducible analytics pipeline and live Streamlit dashboard, developed during the <a href="#experience">InAmigos internship</a>.</p>
+                <p class="compact-summary">An analytics pipeline and live dashboard built during the <a href="#experience">InAmigos internship</a>.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Built a <strong>six-phase workflow</strong> on synthetic NGO data, from generation and cleaning to statistical analysis, modeling, dashboard, and testing, driven by a fixed random seed.</li>
-                        <li>Segmented 28 states into 3 tiers via <strong>PCA + K-Means</strong>; an exploratory logistic regression linked higher <strong>engagement consistency</strong> to lower modeled non-retention risk.</li>
-                        <li>Deployed a <a href="https://ngo-program-impact-analytics.streamlit.app/" target="_blank" rel="noopener noreferrer">live Streamlit dashboard</a> with filterable KPIs, a state bubble map, and hypothesis tests, backed by <strong>37 automated pytest tests</strong>.</li>
+                        <li>Built a <strong>six-stage workflow</strong> on synthetic NGO data, from cleaning and statistics to modeling and a dashboard, with a fixed seed for repeatable results.</li>
+                        <li>Grouped 28 states into 3 tiers with <strong>PCA and K-Means</strong>. An exploratory logistic regression linked steady engagement to lower modeled drop-off risk.</li>
+                        <li>Deployed a <a href="https://ngo-program-impact-analytics.streamlit.app/" target="_blank" rel="noopener noreferrer">live Streamlit dashboard</a> with filters, a state map and hypothesis tests, covered by <strong>37 pytest tests</strong>.</li>
                     </ul>
                 </details>
             </article>
@@ -432,32 +433,33 @@
                     </h3>
                     <div class="tech-tags"><span>Python</span><span>LightGBM</span><span>TF-IDF</span><span>NLP</span></div>
                 </div>
-                <p class="compact-summary">Engineered an ML pipeline to deduplicate noisy, unstructured business records across independent sources without shared identifiers.</p>
+                <p class="compact-summary">A model that matches the same business across three messy data sources with no shared IDs, built for ML Challenge 2026.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Architected a multi-stage blocking strategy (TF-IDF 3-grams, Soundex) and extracted 30+ cross-field similarity features.</li>
-                        <li>Trained a <strong>LightGBM</strong> binary classifier utilizing <code>scale_pos_weight</code> for extreme class imbalance, achieving a <strong>0.91 F0.5 score</strong>.</li>
+                        <li>Narrowed down candidate pairs using name tokens, Soundex, postal codes, address numbers and TF-IDF, then compared them on 30 features.</li>
+                        <li>Trained a <strong>LightGBM</strong> classifier for the imbalanced data and tuned its threshold, reaching <strong>0.91 macro-averaged F0.5</strong>.</li>
                     </ul>
                 </details>
             </article>
 
-            <article id="proj-retrostream" class="compact-card reveal" data-category="ai" data-default-visible>
+            <article id="proj-retrostream" class="compact-card reveal" data-category="apps" data-default-visible>
                 <div class="compact-header">
                     <h3>
-                        <a href="https://github.com/mehta-aryan/RetroStream2000" target="_blank" rel="noopener noreferrer">
-                            <span>RetroStream 2000 / Local2Stream</span>
+                        <a href="https://github.com/mehta-aryan/local2stream" target="_blank" rel="noopener noreferrer">
+                            <span>Local2Stream / RetroStream 2000</span>
                             <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
                     </h3>
-                    <div class="tech-tags"><span>Python</span><span>Spotify API</span><span>Threading</span></div>
+                    <div class="tech-tags"><span>Python</span><span>Spotify API</span><span>PyQt5</span></div>
                 </div>
-                <p class="compact-summary">Built desktop and CLI tools that turn local music libraries into <strong>Spotify playlists</strong>.</p>
+                <p class="compact-summary">Desktop and command-line tools that turn a local music folder into a <strong>Spotify playlist</strong>.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Implemented multi-stage <strong>Fuzzy Matching</strong> to map local file metadata to Spotify tracks.</li>
-                        <li>Ran transfers on a <strong>QThread</strong> worker, streaming progress to a Y2K-themed PyQt5 terminal GUI.</li>
+                        <li>Matched songs in four stages (exact, fuzzy, title only, then artist) using audio tags or file names.</li>
+                        <li>Ran RetroStream 2000 transfers in a background thread, keeping its Y2K-style window responsive.</li>
+                        <li><a href="https://github.com/mehta-aryan/RetroStream2000" target="_blank" rel="noopener noreferrer">RetroStream 2000</a> took 3rd place at OSDHack 2025. It is now archived, and Local2Stream is the maintained version.</li>
                     </ul>
                 </details>
             </article>
@@ -472,12 +474,12 @@
                     </h3>
                     <div class="tech-tags"><span>C++14</span><span>Trie</span><span>DP</span></div>
                 </div>
-                <p class="compact-summary">Built an autocomplete and spell checker on a Trie with <strong>O(m)</strong> word lookups.</p>
+                <p class="compact-summary">A command-line autocomplete and spell checker built on a Trie, with <strong>O(m)</strong> word lookups.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Optimized Edit Distance using Rolling Arrays to reduce space to <strong>O(min(m,n))</strong>.</li>
-                        <li>Ranked completions by <strong>usage frequency</strong>, persisting updates and new words to disk.</li>
+                        <li>Reduced edit distance memory to <strong>O(min(m,n))</strong> by keeping only two rows.</li>
+                        <li>Ranked suggestions by how often each word is used, and saved new words to disk.</li>
                     </ul>
                 </details>
             </article>
@@ -492,12 +494,13 @@
                     </h3>
                     <div class="tech-tags"><span>Python</span><span>TensorFlow</span><span>scikit-learn</span><span>yfinance</span></div>
                 </div>
-                <p class="compact-summary">Built an end-to-end forecasting pipeline comparing a two-layer <strong>LSTM</strong> against a <strong>Random Forest</strong> baseline on Apple's historical prices (2012&ndash;present).</p>
+                <p class="compact-summary">A comparison of an <strong>LSTM</strong> and a <strong>Random Forest</strong> for predicting Apple's stock price, using data from 2012 onwards.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Engineered a leakage-free pipeline with a shared 60-day lookback builder, applying <strong>Dropout (0.2)</strong> and <strong>EarlyStopping</strong> to the LSTM within a modular OOP architecture.</li>
-                        <li>Generated a <strong>60-day autoregressive future forecast</strong> on business days only using <code>pd.bdate_range</code>.</li>
+                        <li>Fitted scaling on training data only to avoid leakage, and added dropout and early stopping to the LSTM.</li>
+                        <li>Tested both on the same data. Random Forest did better in the reported run (<strong>RMSE 47.69 vs 51.13 USD</strong>).</li>
+                        <li>Forecast 60 weekdays ahead with the LSTM, feeding each prediction into the next.</li>
                     </ul>
                 </details>
             </article>
@@ -512,12 +515,12 @@
                     </h3>
                     <div class="tech-tags"><span>React</span><span>TypeScript</span><span>Canvas</span></div>
                 </div>
-                <p class="compact-summary">Engineered a high-fidelity endless runner achieving a smooth <strong>60fps</strong> render rate.</p>
+                <p class="compact-summary">A calm <strong>endless runner</strong> where a rubber duck pulls a sleigh over snowy hills, built for Codejam V6.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Integrated <strong>Web Audio API</strong> for dynamic, procedural soundscapes.</li>
-                        <li>Built a strictly-typed, modular frontend utilizing modern React 18 architecture.</li>
+                        <li>Made the background tones and sound effects with the <strong>Web Audio API</strong>, without audio files.</li>
+                        <li>Kept the game logic in a TypeScript <code>GameEngine</code> class, separate from the React interface.</li>
                     </ul>
                 </details>
             </article>
@@ -532,12 +535,12 @@
                     </h3>
                     <div class="tech-tags"><span>Python</span><span>Tkinter</span><span>MySQL</span></div>
                 </div>
-                <p class="compact-summary">Developed a GUI SQL client with a custom editor and query execution shortcuts.</p>
+                <p class="compact-summary">A desktop <strong>MySQL client</strong> for running queries and viewing results in a table.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Programmed a dynamic rendering engine adapting tables to query results in real-time.</li>
-                        <li>Built data extraction features allowing one-click CSV exporting.</li>
+                        <li>Built the results table from each query's columns, with row and column counts.</li>
+                        <li>Added query templates, query history, an <code>F5</code> shortcut and CSV export.</li>
                     </ul>
                 </details>
             </article>
@@ -546,18 +549,18 @@
                 <div class="compact-header">
                     <h3>
                         <a href="https://github.com/mehta-aryan/algo-benchmark" target="_blank" rel="noopener noreferrer">
-                            <span>AlgorithmBench</span>
+                            <span>AlgoBench</span>
                             <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
                     </h3>
                     <div class="tech-tags"><span>C++11</span><span>STL</span><span>Chrono</span></div>
                 </div>
-                <p class="compact-summary">Designed a framework to benchmark 7 sorting/searching algorithms.</p>
+                <p class="compact-summary">A C++ tool that times 2 searching and 6 sorting algorithms on different input sizes.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Implemented adaptive input sizing to scale tests based on Big-O complexity.</li>
-                        <li>Ensured nanosecond-precision using warm-up cycles to mitigate cache misses.</li>
+                        <li>Gave slower algorithms smaller inputs, based on their time complexity.</li>
+                        <li>Timed runs in nanoseconds with <code>std::chrono</code>, averaged the fast ones and saved the results to CSV.</li>
                     </ul>
                 </details>
             </article>
@@ -570,14 +573,14 @@
                             <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
                     </h3>
-                    <div class="tech-tags"><span>Java</span><span>MVC</span><span>Serialization</span></div>
+                    <div class="tech-tags"><span>Java</span><span>OOP</span><span>Serialization</span></div>
                 </div>
-                <p class="compact-summary">Architected a backend strictly adhering to <strong>MVC</strong> to decouple logic.</p>
+                <p class="compact-summary">A console app for managing a restaurant: menu, orders, bills and sales reports.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Implemented <strong>Singleton</strong> &amp; <strong>Factory</strong> patterns for object management.</li>
-                        <li>Built a custom persistence layer using Java Serialization to maintain state.</li>
+                        <li>Modeled food and drinks as subclasses of an abstract <code>MenuEntry</code> class, each with its own pricing.</li>
+                        <li>Generated itemized bills with discount and GST, and saved menu and order history with Java serialization.</li>
                     </ul>
                 </details>
             </article>
@@ -590,14 +593,14 @@
                             <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
                     </h3>
-                    <div class="tech-tags"><span>JavaScript</span><span>LocalStorage</span></div>
+                    <div class="tech-tags"><span>JavaScript</span><span>HTML/CSS</span><span>LocalStorage</span></div>
                 </div>
-                <p class="compact-summary">Built a comprehensive student productivity suite with adaptive UI themes.</p>
+                <p class="compact-summary">A student dashboard with notes, tasks, a focus timer and a calculator on one page.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Engineered persistent state management purely via LocalStorage.</li>
-                        <li>Eliminated backend latency by managing DOM updates entirely in the browser.</li>
+                        <li>Built it solo in plain JavaScript and received a <strong>Special Shout-out</strong> at CodeJam v5 (OSDC).</li>
+                        <li>Saved data in LocalStorage and added light, dark and Christmas themes (<a href="https://mehta-aryan.github.io/STARK/" target="_blank" rel="noopener noreferrer">live demo</a>).</li>
                     </ul>
                 </details>
             </article>
@@ -610,14 +613,14 @@
                             <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
                     </h3>
-                    <div class="tech-tags"><span>Python</span><span>Gemini Flash</span><span>Firebase</span></div>
+                    <div class="tech-tags"><span>Python</span><span>Streamlit</span><span>Gemini Flash</span><span>Firebase</span></div>
                 </div>
-                <p class="compact-summary">Integrated Google Gemini 1.5 API for rapid NLP and code generation tasks.</p>
+                <p class="compact-summary">A chatbot built on Google's Gemini API that saves conversation history in Firebase.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Connected <strong>Firebase Firestore</strong> to securely persist session-based context.</li>
-                        <li>Designed a stateful chat interface utilizing the Streamlit framework.</li>
+                        <li>Handled general chat, Python code, math and date or time questions.</li>
+                        <li>Stored conversations in <strong>Firebase Firestore</strong> and loaded past messages for context.</li>
                     </ul>
                 </details>
             </article>
@@ -630,14 +633,54 @@
                             <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
                     </h3>
-                    <div class="tech-tags"><span>Python</span><span>Pygame</span><span>Tkinter</span></div>
+                    <div class="tech-tags"><span>Python</span><span>Pygame</span><span>Turtle</span><span>Tkinter</span></div>
                 </div>
-                <p class="compact-summary">Programmed an unbeatable Tic-Tac-Toe using <strong>Minimax-style</strong> AI logic.</p>
+                <p class="compact-summary">Pac-Man, Snake and Tic-Tac-Toe in Python, each using a different library.</p>
                 <details>
                     <summary>More details</summary>
                     <ul class="bullet-list">
-                        <li>Built full mechanics for Snake and Pac-Man including collision physics.</li>
-                        <li>Engineered dynamic game loops managing FPS limits and grid-based pathfinding.</li>
+                        <li>Wrote a <strong>rule-based</strong> computer opponent for Tic-Tac-Toe in Tkinter.</li>
+                        <li>Built Snake with Pygame, and Pac-Man with Turtle and freegames.</li>
+                    </ul>
+                </details>
+            </article>
+
+            <article id="proj-management" class="compact-card reveal" data-category="apps">
+                <div class="compact-header">
+                    <h3>
+                        <a href="https://github.com/mehta-aryan/Management-system" target="_blank" rel="noopener noreferrer">
+                            <span>Hospital &amp; School Management Systems</span>
+                            <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                        </a>
+                    </h3>
+                    <div class="tech-tags"><span>C</span><span>File Handling</span><span>Dynamic Memory</span></div>
+                </div>
+                <p class="compact-summary">Two console programs in C for hospital and school records, from the first semester of college.</p>
+                <details>
+                    <summary>More details</summary>
+                    <ul class="bullet-list">
+                        <li>Added, searched, updated and deleted patient records, rejecting duplicate IDs.</li>
+                        <li>Managed staff and student records using structures, dynamic memory and files.</li>
+                    </ul>
+                </details>
+            </article>
+
+            <article id="proj-voting" class="compact-card reveal" data-category="apps">
+                <div class="compact-header">
+                    <h3>
+                        <a href="https://github.com/mehta-aryan/Voting-management-system" target="_blank" rel="noopener noreferrer">
+                            <span>Voting Management System</span>
+                            <svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                        </a>
+                    </h3>
+                    <div class="tech-tags"><span>C++</span><span>OOP</span><span>STL</span></div>
+                </div>
+                <p class="compact-summary">A console voting app in C++, built as first-year coursework.</p>
+                <details>
+                    <summary>More details</summary>
+                    <ul class="bullet-list">
+                        <li>Allowed one vote per voter ID, with a password-protected admin panel.</li>
+                        <li>Ranked candidates by votes with <strong>tie detection</strong>, and saved records between runs.</li>
                     </ul>
                 </details>
             </article>
@@ -645,7 +688,7 @@
         </div>
 
         <button id="show-all-projects" type="button" class="toggle-projects-btn reveal" aria-expanded="false" aria-controls="project-grid">
-            <span class="toggle-projects-label">Show all 15 projects</span>
+            <span class="toggle-projects-label">Show all 17 projects</span>
             <span class="toggle-projects-hint" aria-hidden="true">▾</span>
         </button>
     </div>
@@ -674,9 +717,9 @@
                     <h3 class="timeline-heading">Technical Lead, Rapid Programming Hub (RPH)</h3>
                     <p class="timeline-org">Previously Core Member (2nd Year, Jul 2025 &ndash; Jun 2026)</p>
                     <ul class="bullet-list">
-                        <li>Authored original competitive programming problems, built stress-tested test cases, and reviewed problem sets for club contests aimed at junior cohorts.</li>
-                        <li>Managed end-to-end contest operations&mdash;proctoring sessions, auditing submissions for fairness, and verifying final standings.</li>
-                        <li>Taught data structures, algorithms, and C++ problem-solving fundamentals through workshops and mentoring sessions for juniors.</li>
+                        <li>Wrote original competitive programming problems with stress-tested test cases, and reviewed problem sets for junior contests.</li>
+                        <li>Ran contests from start to finish: proctoring, checking submissions for fair play and verifying final standings.</li>
+                        <li>Taught data structures, algorithms and C++ to juniors through workshops and mentoring.</li>
                     </ul>
                 </div>
             </div>
@@ -692,9 +735,9 @@
                     <p class="timeline-org">InAmigos Foundation &middot; Remote</p>
                     <ul class="bullet-list">
                         <li>Built a <strong>Python/pandas</strong> pipeline to clean and analyze synthetic NGO data (240 volunteer profiles, ~3,700 raw activity logs).</li>
-                        <li>Segmented 28 states into 3 performance tiers using <strong>PCA and K-Means clustering</strong>.</li>
-                        <li>Deployed a live <strong>Streamlit dashboard</strong> with statistical hypothesis testing, backed by a 37-test pytest suite.</li>
-                        <li>Compiled structured datasets on <strong>15+ volunteer opportunities and 10 NGOs</strong>, using AI tools to synthesize social impact trends into strategic growth reports.</li>
+                        <li>Grouped 28 states into 3 performance tiers using <strong>PCA and K-Means clustering</strong>.</li>
+                        <li>Deployed a live <strong>Streamlit dashboard</strong> with hypothesis tests, covered by 37 pytest tests.</li>
+                        <li>Collected data on <strong>15+ volunteer opportunities and 10 NGOs</strong>, and used AI tools to summarize social impact trends in growth reports.</li>
                     </ul>
                 </div>
             </div>
@@ -724,7 +767,7 @@
                         <span class="win-date">Mar 2026</span>
                     </div>
                     <span class="win-meta">1st Position &middot; Rapid Programming Hub</span>
-                    <p>Secured 1st place in the competitive programming contest organized by Rapid Programming Hub, dominating the algorithmic challenges under strict time constraints.</p>
+                    <p>Won a timed competitive programming contest.</p>
                 </div>
             </article>
 
@@ -736,7 +779,7 @@
                         <span class="win-date">Aug 2025</span>
                     </div>
                     <span class="win-meta">1st Position &middot; <span class="mono-data">230+</span> participants (<span class="mono-data">98</span> teams)</span>
-                    <p>Secured 1st place among <span class="mono-data">230+</span> participants (<span class="mono-data">98</span> teams) by applying creative problem-solving strategies and excelling at edge-case challenges under pressure.</p>
+                    <p>Finished first, solving problems with tricky edge cases under time pressure.</p>
                 </div>
             </article>
 
@@ -749,7 +792,7 @@
                         <span class="win-date">May 2026</span>
                     </div>
                     <span class="win-meta">2nd Position &middot; <span class="mono-data">450</span> participants</span>
-                    <p>Secured 2nd place among <span class="mono-data">450</span> participants by demonstrating rapid problem-solving and algorithmic efficiency under strict time constraints.</p>
+                    <p>Finished second in a timed algorithmic contest.</p>
                 </div>
             </article>
 
@@ -761,7 +804,7 @@
                         <span class="win-date">Aug 2025</span>
                     </div>
                     <span class="win-meta">3rd / <span class="mono-data">388</span> Participants</span>
-                    <p>Built &ldquo;RetroStream 2000&rdquo; in a 24-hour hackathon. A victory driven by fierce collaboration and technical execution within a strict deadline.</p>
+                    <p>Built RetroStream 2000, a Y2K-style app that turns local music into Spotify playlists, in a 24-hour hackathon.</p>
                 </div>
             </article>
 
@@ -774,7 +817,7 @@
                         <span class="win-date">Nov 2025</span>
                     </div>
                     <span class="win-meta">5th Position &middot; <span class="mono-data">550+</span> students</span>
-                    <p>An intense test of speed and resilience. Required solving complex algorithms under tight time pressure against a massive pool of <span class="mono-data">550+</span> students.</p>
+                    <p>Finished fifth in a timed algorithmic contest.</p>
                 </div>
             </article>
 
@@ -788,7 +831,7 @@
                         <span class="win-date">Oct 2025</span>
                     </div>
                     <span class="win-meta">Arcade Trooper Tier &middot; Phase 1</span>
-                    <p>Completed Phase 1, gaining hands-on experience with GCP services. Focus was on simulating real-world cloud scenarios beyond just gamified labs.</p>
+                    <p>Completed hands-on labs with Google Cloud services.</p>
                 </div>
             </article>
         </div>
@@ -870,7 +913,7 @@
             <div class="skill-group">
                 <h3 class="skill-group-title">Languages</h3>
                 <div class="skill-tags">
-                    <span>C++</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>Java</span><span>C</span><span>HTML5</span><span>CSS3</span><span>Bash Script</span>
+                    <span>C++</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>Java</span><span>C</span><span>HTML5</span><span>CSS3</span><span>Bash Script</span>
                 </div>
             </div>
 
@@ -884,14 +927,14 @@
             <div class="skill-group">
                 <h3 class="skill-group-title">Frameworks &amp; Libraries</h3>
                 <div class="skill-tags">
-                    <span>Django</span><span>C++ STL</span><span>NumPy</span><span>Pandas</span><span>scikit-learn</span><span>pytest</span><span>TensorFlow</span><span>Keras</span><span>Matplotlib</span><span>Seaborn</span>
+                    <span>Django</span><span>C++ STL</span><span>NumPy</span><span>Pandas</span><span>scikit-learn</span><span>pytest</span><span>TensorFlow</span><span>Keras</span><span>Matplotlib</span><span>Seaborn</span><span>LightGBM</span><span>Streamlit</span><span>React</span><span>Node.js</span><span>PyQt5</span>
                 </div>
             </div>
 
             <div class="skill-group">
                 <h3 class="skill-group-title">Tools &amp; Systems</h3>
                 <div class="skill-tags">
-                    <span>Linux</span><span>POSIX Sockets</span><span>Git</span><span>GitHub</span><span>CMake</span><span>Make</span><span>SQLite</span><span>Google Cloud (GCP)</span><span>VS Code</span><span>Neovim</span><span>MySQL</span>
+                    <span>Linux</span><span>POSIX Sockets</span><span>Git</span><span>GitHub</span><span>CMake</span><span>Make</span><span>SQLite</span><span>Google Cloud (GCP)</span><span>VS Code</span><span>Neovim</span><span>MySQL</span><span>GitHub Actions</span><span>Firebase</span>
                 </div>
             </div>
         </div>
@@ -911,7 +954,7 @@
         </header>
 
         <div class="contact-block reveal">
-            <h3 class="contact-headline">Let's solve problems together</h3>
+            <h3 class="contact-headline">Get in touch</h3>
 
             <div class="contact-email-row">
                 <a href="mailto:aryan.mehta.swe@gmail.com" class="contact-email">aryan.mehta.swe@gmail.com</a>
