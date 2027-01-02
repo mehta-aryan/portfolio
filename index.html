@@ -89,11 +89,12 @@
 <nav id="section-rail" aria-label="Section navigation">
     <a href="#hero" class="rail-link" data-section="hero"><span class="rail-num">00</span> Home</a>
     <a href="#work" class="rail-link" data-section="work"><span class="rail-num">01</span> Work</a>
-    <a href="#experience" class="rail-link" data-section="experience"><span class="rail-num">02</span> Experience</a>
-    <a href="#wins" class="rail-link" data-section="wins"><span class="rail-num">03</span> Wins</a>
-    <a href="#profiles" class="rail-link" data-section="profiles"><span class="rail-num">04</span> Profiles</a>
-    <a href="#skills" class="rail-link" data-section="skills"><span class="rail-num">05</span> Skills</a>
-    <a href="#contact" class="rail-link" data-section="contact"><span class="rail-num">06</span> Contact</a>
+    <a href="#open-source" class="rail-link" data-section="open-source"><span class="rail-num">02</span> Open Source</a>
+    <a href="#experience" class="rail-link" data-section="experience"><span class="rail-num">03</span> Experience</a>
+    <a href="#wins" class="rail-link" data-section="wins"><span class="rail-num">04</span> Wins</a>
+    <a href="#profiles" class="rail-link" data-section="profiles"><span class="rail-num">05</span> Profiles</a>
+    <a href="#skills" class="rail-link" data-section="skills"><span class="rail-num">06</span> Skills</a>
+    <a href="#contact" class="rail-link" data-section="contact"><span class="rail-num">07</span> Contact</a>
 </nav>
 
 <!-- ══════════════════════════════════════════════════════════════════════
@@ -124,11 +125,12 @@
     <nav aria-label="Mobile sections">
         <a href="#hero" class="mobile-nav-link">Home</a>
         <a href="#work" class="mobile-nav-link">01 Work</a>
-        <a href="#experience" class="mobile-nav-link">02 Experience</a>
-        <a href="#wins" class="mobile-nav-link">03 Wins</a>
-        <a href="#profiles" class="mobile-nav-link">04 Profiles</a>
-        <a href="#skills" class="mobile-nav-link">05 Skills</a>
-        <a href="#contact" class="mobile-nav-link">06 Contact</a>
+        <a href="#open-source" class="mobile-nav-link">02 Open Source</a>
+        <a href="#experience" class="mobile-nav-link">03 Experience</a>
+        <a href="#wins" class="mobile-nav-link">04 Wins</a>
+        <a href="#profiles" class="mobile-nav-link">05 Profiles</a>
+        <a href="#skills" class="mobile-nav-link">06 Skills</a>
+        <a href="#contact" class="mobile-nav-link">07 Contact</a>
         <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">Resume</a>
     </nav>
 </div>
@@ -169,6 +171,10 @@
 
             <div class="hero-bottom reveal">
                 <div class="hero-stats">
+                    <a href="#open-source" class="stat-tile">
+                        <span class="stat-num">Open Source</span>
+                        <span class="stat-label">5 PRs merged in Winter of Code</span>
+                    </a>
                     <div class="stat-tile">
                         <span class="stat-num">500+</span>
                         <span class="stat-label">DSA Problems Solved</span>
@@ -694,13 +700,62 @@
     </div>
 </section>
 
+<section id="open-source">
+    <div class="container">
+        <header class="section-header reveal">
+            <span class="section-num">02</span>
+            <span class="section-sep" aria-hidden="true">/</span>
+            <h2 class="section-title">Open Source</h2>
+            <hr class="section-rule">
+        </header>
+        <p class="pr-intro reveal">Five pull requests reviewed and merged during <a href="https://woc.osdc.dev/" target="_blank" rel="noopener noreferrer">OSDC Winter of Code 2026</a>.</p>
+        <ul class="pr-list">
+            <li class="pr-item reveal">
+                <span class="mono-stack">hyprnotify#37 &bull; Go</span>
+                <div>
+                    <h3><a href="https://github.com/codelif/hyprnotify/pull/37" target="_blank" rel="noopener noreferrer">Fixed a notification-closing bug in a Hyprland daemon<svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></h3>
+                    <p>Stopped <code>CloseNotification</code> calls for not-yet-issued IDs from sending a dismiss command, and put the Hyprland socket behind an interface with table-driven tests.</p>
+                </div>
+            </li>
+            <li class="pr-item reveal">
+                <span class="mono-stack">pyjiit#37 &bull; Python</span>
+                <div>
+                    <h3><a href="https://github.com/codelif/pyjiit/pull/37" target="_blank" rel="noopener noreferrer">Added seven read-only methods to a Python portal wrapper<svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></h3>
+                    <p>Covered attendance, credits, hostel, MOOC and marks data from the JIIT webportal, with offline tests.</p>
+                </div>
+            </li>
+            <li class="pr-item reveal">
+                <span class="mono-stack">Kamui#43 &bull; Go</span>
+                <div>
+                    <h3><a href="https://github.com/Sakshamcozykun/Kamui/pull/43" target="_blank" rel="noopener noreferrer">Richer track details in a terminal media app<svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></h3>
+                    <p>Turned the music chooser’s flat list into a table with durations and channels, using data <code>yt-dlp</code> already returned, with no extra requests.</p>
+                </div>
+            </li>
+            <li class="pr-item reveal">
+                <span class="mono-stack">jportal-android#26 &bull; Kotlin</span>
+                <div>
+                    <h3><a href="https://github.com/codelif/jportal-android/pull/26" target="_blank" rel="noopener noreferrer">Attendance ordering logic for an Android app<svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></h3>
+                    <p>Wrote a pure Kotlin function with five sort modes, including classes needed to reach a target, with unit tests.</p>
+                </div>
+            </li>
+            <li class="pr-item reveal">
+                <span class="mono-stack">Kamui#42 &bull; Go</span>
+                <div>
+                    <h3><a href="https://github.com/Sakshamcozykun/Kamui/pull/42" target="_blank" rel="noopener noreferrer">Architecture docs for the terminal media app<svg class="card-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></h3>
+                    <p>Documented the search and playback pipeline, package map and cache layout, with a Mermaid diagram.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
 <!-- ══════════════════════════════════════════════════════════════════════
      02 / EXPERIENCE
      ══════════════════════════════════════════════════════════════════════ -->
 <section id="experience">
     <div class="container">
         <header class="section-header reveal">
-            <span class="section-num">02</span>
+            <span class="section-num">03</span>
             <span class="section-sep" aria-hidden="true">/</span>
             <h2 class="section-title">Experience</h2>
             <hr class="section-rule">
@@ -751,7 +806,7 @@
 <section id="wins">
     <div class="container">
         <header class="section-header reveal">
-            <span class="section-num">03</span>
+            <span class="section-num">04</span>
             <span class="section-sep" aria-hidden="true">/</span>
             <h2 class="section-title">Wins</h2>
             <hr class="section-rule">
@@ -844,7 +899,7 @@
 <section id="profiles">
     <div class="container">
         <header class="section-header reveal">
-            <span class="section-num">04</span>
+            <span class="section-num">05</span>
             <span class="section-sep" aria-hidden="true">/</span>
             <h2 class="section-title">Profiles</h2>
             <hr class="section-rule">
@@ -903,7 +958,7 @@
 <section id="skills">
     <div class="container">
         <header class="section-header reveal">
-            <span class="section-num">05</span>
+            <span class="section-num">06</span>
             <span class="section-sep" aria-hidden="true">/</span>
             <h2 class="section-title">Skills</h2>
             <hr class="section-rule">
@@ -947,7 +1002,7 @@
 <section id="contact">
     <div class="container">
         <header class="section-header reveal">
-            <span class="section-num">06</span>
+            <span class="section-num">07</span>
             <span class="section-sep" aria-hidden="true">/</span>
             <h2 class="section-title">Contact</h2>
             <hr class="section-rule">

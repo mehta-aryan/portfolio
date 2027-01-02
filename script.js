@@ -385,11 +385,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const commands = [
         { label: 'Home', hint: '00 Section', action: () => jumpToSection('#hero') },
         { label: 'Work', hint: '01 Section', action: () => jumpToSection('#work') },
-        { label: 'Experience', hint: '02 Section', action: () => jumpToSection('#experience') },
-        { label: 'Wins', hint: '03 Section', action: () => jumpToSection('#wins') },
-        { label: 'Profiles', hint: '04 Section', action: () => jumpToSection('#profiles') },
-        { label: 'Skills', hint: '05 Section', action: () => jumpToSection('#skills') },
-        { label: 'Contact', hint: '06 Section', action: () => jumpToSection('#contact') },
+        { label: 'Open Source', hint: '02 Section', action: () => jumpToSection('#open-source') },
+        { label: 'Experience', hint: '03 Section', action: () => jumpToSection('#experience') },
+        { label: 'Wins', hint: '04 Section', action: () => jumpToSection('#wins') },
+        { label: 'Profiles', hint: '05 Section', action: () => jumpToSection('#profiles') },
+        { label: 'Skills', hint: '06 Section', action: () => jumpToSection('#skills') },
+        { label: 'Contact', hint: '07 Section', action: () => jumpToSection('#contact') },
         { label: 'Resume', hint: 'PDF', action: () => window.open('assets/resume.pdf', '_blank', 'noopener,noreferrer') },
         { label: 'Toggle Theme', hint: 'Dark / Light', action: () => themeToggle && themeToggle.click() },
     ];
