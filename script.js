@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── Typing Effect ─────────────────────────────────────────────────
     const typingTarget = document.getElementById('typing-target');
     if (typingTarget) {
-        const textToType = 'Systems, Algorithms & Applications · Open to SWE / SDE Roles';
+        const textToType = 'Backend & Systems · Open to SWE / SDE Roles';
         let charIndex = 0;
 
         if (prefersReduced) {
