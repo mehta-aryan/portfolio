@@ -772,3 +772,5 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchCodechef();
     fetchCodeforces();
 });
+// Keep the footer year current
+document.querySelector('#footer p').textContent = `© ${new Date().getFullYear()} Aryan Mehta.`
